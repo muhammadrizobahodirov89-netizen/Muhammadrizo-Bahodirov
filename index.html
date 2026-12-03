@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AvtoRaqam — Eksklyuziv Avto Nomerlar Do'koni</title>
+    <title>KFC O'zbekiston — Qarsildoq Tovuq va Tezkor Yetkazib Berish</title>
     <meta
       name="description"
-      content="O'zbekiston hududlari bo'yicha rasmiy va chiroyli avto raqamlar katalogi, konstruktor va tezkor rasmiylashtirish platformasi."
+      content="KFC O'zbekiston rasmiy onlayn menyusi: basketlar, burgerlar, tvisterlar, kombo to'plamlar va 30 daqiqada issiq yetkazib berish."
     />
-    <meta property="og:title" content="AvtoRaqam — Eksklyuziv Avto Nomerlar Do'koni" />
+    <meta property="og:title" content="KFC O'zbekiston — Qarsildoq Tovuq va Tezkor Yetkazib Berish" />
     <meta
       property="og:description"
-      content="O'zbekiston hududlari bo'yicha rasmiy va chiroyli avto raqamlar katalogi, konstruktor va tezkor rasmiylashtirish platformasi."
+      content="KFC O'zbekiston rasmiy onlayn menyusi: basketlar, burgerlar, tvisterlar, kombo to'plamlar va 30 daqiqada issiq yetkazib berish."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -27,22 +27,17 @@
     <!-- Top Bar: Strict 3-Zone Contract -->
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-wordmark">AvtoRaqam</a>
+        <a href="#top" class="brand-wordmark">KFC</a>
 
-        <nav class="main-nav" aria-label="Asosiy navigatsiya">
-          <a href="#katalog" class="nav-link">Katalog</a>
-          <a href="#konstruktor" class="nav-link">Konstruktor</a>
-          <a href="#jarayon" class="nav-link">Jarayon</a>
-          <a href="#aloqa" class="nav-link">Aloqa</a>
+        <nav class="main-nav" aria-label="Asosiy menyu">
+          <a href="#menyu" class="nav-link">Menyu</a>
+          <a href="#kombo" class="nav-link">Kombo</a>
+          <a href="#yetkazish" class="nav-link">Yetkazish</a>
+          <a href="#filiallar" class="nav-link">Filiallar</a>
         </nav>
 
         <div class="header-actions">
-          <button
-            type="button"
-            id="open-cart-btn"
-            class="btn-primary header-cart-btn"
-            aria-label="Savatni ochish"
-          >
+          <button type="button" id="open-cart-btn" class="btn-primary header-cart-btn" aria-label="Savatni ochish">
             <span>Savat</span>
             <span class="cart-count-inline" id="header-cart-count">0</span>
           </button>
@@ -55,123 +50,125 @@
       <section class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker">Toshkent va barcha viloyatlar · Rasmiy YHXBB tartibi</p>
-            <h1 class="hero-title">Avtomobilingiz uchun noyob davlat raqamlari</h1>
+            <p class="hero-kicker">11 xil ziravor siri · 100% Halol tovuq go'shti</p>
+            <h1 class="hero-title">Issiq, qarsildoq va har doim yangi</h1>
             <p class="hero-subtitle">
-              Oltin, ko'zgu va yuridik seriyadagi eksklyuziv avto nomerlarni shaffof narxlarda tanlang.
-              Barcha raqamlar rasmiy auksion va notarial tartib asosida 24 soat ichida nomingizga o'tkaziladi.
+              Afsonaviy Sanders basketlari, yangi pishirilgan burgerlar va xushbo'y tvisterlarni onlayn
+              buyurtma qiling. Har bir porsiya buyurtma kelib tushgan zahoti qovuriladi.
             </p>
             <div class="hero-cta-row">
-              <a href="#katalog" class="btn-primary">Katalogni ko'rish</a>
-              <a href="#konstruktor" class="btn-secondary">Raqam tuzish</a>
+              <a href="#menyu" class="btn-primary">Menyuni ko'rish</a>
+              <a href="#kombo" class="btn-secondary">O'z kombongizni yig'ing</a>
             </div>
           </div>
 
           <div class="hero-media">
             <div class="hero-image-frame">
               <img
-                src="/src/assets/images/hero_executive_sedan_1796271469757.jpg"
-                alt="Qora premium sedan ko'rgazma zalida"
+                src="/src/assets/images/kfc_hero_bucket_1796271891352.jpg"
+                alt="Qarsildoq tovuq oyoqlari, kartoshka fri va souslar bilan to'ldirilgan KFC basketi"
                 referrerpolicy="no-referrer"
                 class="hero-img"
               />
               <div class="hero-media-scrim" aria-hidden="true"></div>
-              <div class="hero-plate-showcase">
-                <div class="hero-plate-caption">Hafta taklifi · Toshkent shahri</div>
-                <div id="hero-featured-plate"></div>
+              <div class="hero-feature-bar">
+                <div>
+                  <div class="hero-feature-meta">Hafta xiti · 4 kishilik</div>
+                  <div class="hero-feature-title">Sanders Basket L + 2 ta sous</div>
+                </div>
+                <button type="button" id="hero-quick-add" class="btn-hero-add">
+                  119 000 so'm · Savatga
+                </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Full-width Trust Metrics Strip -->
+        <!-- Full-width Trust Strip -->
         <div class="container">
           <div class="trust-strip">
             <div class="trust-item">
-              <span class="trust-value">140+</span>
-              <span class="trust-label">Mavjud eksklyuziv raqamlar</span>
+              <span class="trust-value">30 daqiqa</span>
+              <span class="trust-label">O'rtacha yetkazib berish vaqti</span>
             </div>
             <div class="trust-item">
-              <span class="trust-value">24 soat</span>
-              <span class="trust-label">YHXBB orqali rasmiylashtirish</span>
+              <span class="trust-value">11 xil</span>
+              <span class="trust-label">Maxfiy ziravorlar va ko'katlar</span>
             </div>
             <div class="trust-item">
-              <span class="trust-value">14 hudud</span>
-              <span class="trust-label">O'zbekiston bo'ylab yetkazish</span>
+              <span class="trust-value">150 000+</span>
+              <span class="trust-label">so'mdan boshlab yetkazish bepul</span>
             </div>
             <div class="trust-item">
               <span class="trust-value">100%</span>
-              <span class="trust-label">Huquqiy va hujjat kafolati</span>
+              <span class="trust-label">Sertifikatlangan halol mahsulot</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Catalog Section -->
-      <section id="katalog" class="catalog-section">
+      <!-- 2. Menu Catalog Section -->
+      <section id="menyu" class="menu-section">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="section-kicker">Saralangan kolleksiya</p>
-              <h2 class="section-title">Sotuvdagi avto raqamlar</h2>
+              <p class="section-kicker">Har kuni yangi tayyorlanadi</p>
+              <h2 class="section-title">Asosiy menyu</h2>
             </div>
-            <p class="section-meta-count" id="catalog-results-count">12 ta raqam topildi</p>
+            <p class="section-meta-count" id="menu-results-count">12 ta taom</p>
           </div>
 
-          <!-- Filter & Search Controls -->
-          <div class="catalog-toolbar">
-            <div class="category-tabs" role="tablist" aria-label="Raqam toifalari">
+          <div class="menu-toolbar">
+            <div class="category-tabs" role="tablist" aria-label="Menyu toifalari">
               <button type="button" class="tab-btn is-active" data-category="all" role="tab" aria-selected="true">
                 Barchasi
               </button>
-              <button type="button" class="tab-btn" data-category="oltin" role="tab" aria-selected="false">
-                Oltin seriya
+              <button type="button" class="tab-btn" data-category="basket" role="tab" aria-selected="false">
+                Basketlar
               </button>
-              <button type="button" class="tab-btn" data-category="kozgu" role="tab" aria-selected="false">
-                Ko'zgu
+              <button type="button" class="tab-btn" data-category="burger" role="tab" aria-selected="false">
+                Burgerlar
               </button>
-              <button type="button" class="tab-btn" data-category="ketma-ket" role="tab" aria-selected="false">
-                Ketma-ket
+              <button type="button" class="tab-btn" data-category="tvister" role="tab" aria-selected="false">
+                Tvisterlar
               </button>
-              <button type="button" class="tab-btn" data-category="yuridik" role="tab" aria-selected="false">
-                Yuridik
+              <button type="button" class="tab-btn" data-category="kombo" role="tab" aria-selected="false">
+                Kombo
+              </button>
+              <button type="button" class="tab-btn" data-category="qanot" role="tab" aria-selected="false">
+                Qanotchalar
               </button>
             </div>
 
             <div class="filter-controls-right">
               <div class="search-field-wrap">
-                <label for="plate-search" class="sr-only">Raqam bo'yicha qidirish</label>
+                <label for="menu-search" class="sr-only">Taom qidirish</label>
                 <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
                 <input
                   type="search"
-                  id="plate-search"
+                  id="menu-search"
                   class="text-input search-input"
-                  placeholder="Masalan: 777, 001, AAA..."
+                  placeholder="Masalan: Zinger, Basket, Fri..."
                   autocomplete="off"
                 />
               </div>
 
               <div class="select-wrap">
-                <label for="region-filter" class="sr-only">Hudud</label>
-                <select id="region-filter" class="select-input">
-                  <option value="all">Barcha hududlar</option>
-                  <option value="01">01 — Toshkent sh.</option>
-                  <option value="10">10 — Toshkent vil.</option>
-                  <option value="30">30 — Samarqand</option>
-                  <option value="40">40 — Farg'ona</option>
-                  <option value="60">60 — Andijon</option>
-                  <option value="80">80 — Buxoro</option>
-                  <option value="90">90 — Xorazm</option>
+                <label for="spice-filter" class="sr-only">Ta'm turi</label>
+                <select id="spice-filter" class="select-input">
+                  <option value="all">Barcha ta'mlar</option>
+                  <option value="original">Original (yumshoq)</option>
+                  <option value="spicy">Achchiq (Hot & Spicy)</option>
                 </select>
               </div>
 
               <div class="select-wrap">
-                <label for="sort-filter" class="sr-only">Saralash</label>
-                <select id="sort-filter" class="select-input">
-                  <option value="featured">Tavsiya etilgan</option>
+                <label for="menu-sort" class="sr-only">Saralash</label>
+                <select id="menu-sort" class="select-input">
+                  <option value="featured">Ommabop</option>
                   <option value="price-asc">Narx: arzonidan</option>
                   <option value="price-desc">Narx: qimmatidan</option>
                 </select>
@@ -179,161 +176,104 @@
             </div>
           </div>
 
-          <!-- Product Grid -->
-          <div id="catalog-grid" class="catalog-grid"></div>
+          <div id="menu-grid" class="menu-grid"></div>
 
-          <!-- Empty State -->
-          <div id="catalog-empty" class="empty-state" hidden>
-            <p class="empty-title">So'rovingiz bo'yicha raqam topilmadi</p>
-            <p class="empty-desc">Boshqa raqamlar kombinatsiyasini kiriting yoki filtrlarni tozalang.</p>
-            <button type="button" id="reset-filters-btn" class="btn-secondary">Filtrlarni tozalash</button>
+          <div id="menu-empty" class="empty-state" hidden>
+            <p class="empty-title">So'rovingiz bo'yicha taom topilmadi</p>
+            <p class="empty-desc">Boshqa nom kiriting yoki barcha toifalarni ko'rish uchun filtrni tozalang.</p>
+            <button type="button" id="reset-menu-filters" class="btn-secondary">Filtrlarni tozalash</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. Custom Plate Builder Section -->
-      <section id="konstruktor" class="builder-section">
+      <!-- 3. Custom Combo Builder Section -->
+      <section id="kombo" class="combo-section">
         <div class="container">
-          <div class="builder-layout">
-            <div class="builder-controls-col">
-              <p class="section-kicker">Shaxsiy buyurtma</p>
-              <h2 class="section-title">Raqam konstruktori</h2>
+          <div class="combo-layout">
+            <div class="combo-controls-col">
+              <p class="section-kicker">15% tejamkorlik</p>
+              <h2 class="section-title">O'z kombongizni yig'ing</h2>
               <p class="section-desc">
-                O'zingiz istagan hudud kodi, harf va raqamlar kombinatsiyasini kiriting. Tizim taxminiy
-                bozor qiymatini hisoblaydi va avtomobil bamperidagi ko'rinishini darhol namoyish etadi.
+                Asosiy taom, garnir, salqin ichimlik va sousni o'zingiz tanlang. Alohida buyurtmaga
+                nisbatan kombo to'plamda 15% chegirma avtomatik hisoblanadi.
               </p>
 
-              <form id="builder-form" class="builder-form" novalidate>
-                <div class="builder-row-two">
+              <form id="combo-form" class="combo-form" novalidate>
+                <div class="combo-row-two">
                   <div class="form-group">
-                    <label for="builder-format" class="form-label">Shaxs turi</label>
-                    <select id="builder-format" class="select-input full-width">
-                      <option value="individual">Jismoniy shaxs (01 A 777 AA)</option>
-                      <option value="legal">Yuridik shaxs (01 777 AAA)</option>
+                    <label for="combo-main" class="form-label">1. Asosiy taom</label>
+                    <select id="combo-main" class="select-input full-width">
+                      <option value="shefburger|Shefburger|34000">Shefburger — 34 000 so'm</option>
+                      <option value="zinger|Zinger Burger|39000">Zinger Burger — 39 000 so'm</option>
+                      <option value="tvister|Tvister Original|36000">Tvister Original — 36 000 so'm</option>
+                      <option value="strips|5 ta Strips|42000">5 ta Qarsildoq Strips — 42 000 so'm</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label for="builder-region" class="form-label">Hudud kodi</label>
-                    <select id="builder-region" class="select-input full-width">
-                      <option value="01">01 — Toshkent shahri</option>
-                      <option value="10">10 — Toshkent viloyati</option>
-                      <option value="20">20 — Sirdaryo</option>
-                      <option value="25">25 — Jizzax</option>
-                      <option value="30">30 — Samarqand</option>
-                      <option value="40">40 — Farg'ona</option>
-                      <option value="50">50 — Namangan</option>
-                      <option value="60">60 — Andijon</option>
-                      <option value="70">70 — Qashqadaryo</option>
-                      <option value="75">75 — Surxondaryo</option>
-                      <option value="80">80 — Buxoro</option>
-                      <option value="85">85 — Navoiy</option>
-                      <option value="90">90 — Xorazm</option>
-                      <option value="95">95 — Qoraqalpog'iston</option>
+                    <label for="combo-side" class="form-label">2. Garnir</label>
+                    <select id="combo-side" class="select-input full-width">
+                      <option value="fri-m|Kartoshka fri M|16000">Kartoshka fri M — 16 000 so'm</option>
+                      <option value="fri-l|Kartoshka fri L|21000">Kartoshka fri L — 21 000 so'm</option>
+                      <option value="coleslaw|Koulslou salati|15000">Koulslou salati — 15 000 so'm</option>
                     </select>
                   </div>
                 </div>
 
-                <div class="builder-inputs-grid" id="builder-individual-fields">
+                <div class="combo-row-two">
                   <div class="form-group">
-                    <label for="builder-letter-1" class="form-label">1-harf</label>
-                    <input
-                      type="text"
-                      id="builder-letter-1"
-                      class="text-input mono-input"
-                      maxlength="1"
-                      value="Z"
-                      aria-label="Birinchi harf"
-                    />
+                    <label for="combo-drink" class="form-label">3. Salqin ichimlik</label>
+                    <select id="combo-drink" class="select-input full-width">
+                      <option value="cola|Coca-Cola 0.5L|12000">Coca-Cola 0.5L — 12 000 so'm</option>
+                      <option value="fanta|Fanta 0.5L|12000">Fanta 0.5L — 12 000 so'm</option>
+                      <option value="sprite|Sprite 0.5L|12000">Sprite 0.5L — 12 000 so'm</option>
+                      <option value="icetea|Muzdek choy 0.5L|13000">Muzdek choy 0.5L — 13 000 so'm</option>
+                    </select>
                   </div>
+
                   <div class="form-group">
-                    <label for="builder-digits" class="form-label">3 ta raqam</label>
-                    <input
-                      type="text"
-                      id="builder-digits"
-                      class="text-input mono-input"
-                      maxlength="3"
-                      value="777"
-                      inputmode="numeric"
-                      aria-label="Uchta raqam"
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label for="builder-letters-2" class="form-label">2 ta harf</label>
-                    <input
-                      type="text"
-                      id="builder-letters-2"
-                      class="text-input mono-input"
-                      maxlength="2"
-                      value="ZZ"
-                      aria-label="Oxirgi ikkita harf"
-                    />
+                    <label for="combo-sauce" class="form-label">4. Sous</label>
+                    <select id="combo-sauce" class="select-input full-width">
+                      <option value="cheese|Pishloqli sous|5000">Pishloqli sous — 5 000 so'm</option>
+                      <option value="garlic|Sarimsoqli sous|5000">Sarimsoqli sous — 5 000 so'm</option>
+                      <option value="chili|Achchiq chili sous|5000">Achchiq chili sous — 5 000 so'm</option>
+                      <option value="bbq|Barbekyu sous|5000">Barbekyu sous — 5 000 so'm</option>
+                    </select>
                   </div>
                 </div>
 
-                <div class="builder-inputs-grid builder-legal-grid" id="builder-legal-fields" hidden>
-                  <div class="form-group">
-                    <label for="builder-legal-digits" class="form-label">3 ta raqam</label>
-                    <input
-                      type="text"
-                      id="builder-legal-digits"
-                      class="text-input mono-input"
-                      maxlength="3"
-                      value="777"
-                      inputmode="numeric"
-                      aria-label="Yuridik uchta raqam"
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label for="builder-legal-letters" class="form-label">3 ta harf</label>
-                    <input
-                      type="text"
-                      id="builder-legal-letters"
-                      class="text-input mono-input"
-                      maxlength="3"
-                      value="AAA"
-                      aria-label="Yuridik uchta harf"
-                    />
+                <div class="form-group">
+                  <span class="form-label">5. Tovuq ta'mi</span>
+                  <div class="spice-segmented" role="group" aria-label="Tovuq ta'mi">
+                    <button type="button" class="spice-btn is-active" data-combo-spice="Original">Original</button>
+                    <button type="button" class="spice-btn" data-combo-spice="Achchiq">Achchiq (Hot & Spicy)</button>
                   </div>
                 </div>
 
-                <div class="builder-presets">
-                  <span class="presets-label">Tezkor tanlov:</span>
-                  <button type="button" class="preset-btn" data-preset="01|individual|A|777|AA">01 A 777 AA</button>
-                  <button type="button" class="preset-btn" data-preset="01|individual|O|001|OO">01 O 001 OO</button>
-                  <button type="button" class="preset-btn" data-preset="01|legal||777|UZB">01 777 UZB</button>
-                  <button type="button" class="preset-btn" data-preset="30|individual|S|555|SS">30 S 555 SS</button>
-                </div>
-
-                <div class="builder-summary-bar">
+                <div class="combo-summary-bar">
                   <div>
-                    <div class="builder-estimate-label">Taxminiy rasmiylashtirish qiymati</div>
-                    <div class="builder-estimate-price" id="builder-price">92 000 000 so'm</div>
+                    <div class="combo-old-price" id="combo-old-price">67 000 so'm</div>
+                    <div class="combo-final-price" id="combo-final-price">57 000 so'm</div>
                   </div>
-                  <button type="submit" class="btn-primary">Savatga qo'shish</button>
+                  <button type="submit" class="btn-primary">Komboni savatga qo'shish</button>
                 </div>
               </form>
             </div>
 
-            <div class="builder-preview-col">
-              <div class="preview-stage" id="builder-preview-stage" data-surface="dark">
-                <div class="preview-stage-top">
-                  <span class="preview-stage-meta" id="builder-preview-meta">Toshkent shahri · Jismoniy shaxs</span>
-                  <div class="surface-switcher" role="group" aria-label="Kuzov rangi">
-                    <button type="button" class="surface-btn is-active" data-surface-choice="dark">Qora kuzov</button>
-                    <button type="button" class="surface-btn" data-surface-choice="light">Oq kuzov</button>
-                  </div>
+            <div class="combo-preview-col">
+              <div class="combo-preview-card">
+                <div class="combo-preview-img-wrap">
+                  <img
+                    src="/src/assets/images/kfc_menu_combo_1796271892053.jpg"
+                    alt="KFC Kombo to'plami: qarsildoq strips, kartoshka fri, salat va ichimlik"
+                    referrerpolicy="no-referrer"
+                    class="combo-preview-img"
+                  />
                 </div>
-
-                <div class="bumper-simulation">
-                  <div class="bumper-grille-lines" aria-hidden="true"></div>
-                  <div id="builder-live-plate"></div>
-                </div>
-
-                <div class="preview-stage-footer">
-                  <span>Davlat standarti O'z DSt 640</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Lazer himoya belgilari bilan</span>
+                <div class="combo-preview-details">
+                  <div class="combo-preview-kicker" id="combo-preview-spice">Original ta'm · 15% chegirma</div>
+                  <h3 class="combo-preview-title">Sizning shaxsiy kombo to'plamingiz</h3>
+                  <ul class="combo-checklist" id="combo-summary-list"></ul>
                 </div>
               </div>
             </div>
@@ -341,97 +281,128 @@
         </div>
       </section>
 
-      <!-- 4. Process & Atelier Section -->
-      <section id="jarayon" class="process-section">
-        <div class="container process-grid">
-          <div class="process-media">
-            <img
-              src="/src/assets/images/showroom_plate_atelier_1796271469233.jpg"
-              alt="AvtoRaqam rasmiylashtirish ofisi va mijozlar bilan ishlash zali"
-              referrerpolicy="no-referrer"
-              class="process-img"
-            />
-          </div>
-
-          <div class="process-content">
-            <p class="section-kicker">Shaffof tartib</p>
-            <h2 class="section-title">Qonuniy rasmiylashtirish jarayoni</h2>
+      <!-- 4. Delivery & Branches Section -->
+      <section id="yetkazish" class="delivery-section">
+        <div class="container delivery-grid">
+          <div class="delivery-process-col">
+            <p class="section-kicker">Sifat va tezlik</p>
+            <h2 class="section-title">Issiq yetkazib berish standartimiz</h2>
             <p class="section-desc">
-              Har bir bitim O'zbekiston Respublikasi Ichki ishlar vazirligi Yo'l harakati xavfsizligi
-              xizmati (YHXBB) talablari asosida hamda rasmiy shartnoma bilan amalga oshiriladi.
+              Har bir buyurtma qat'iy harorat va vaqt nazoratidan o'tadi. Tovuq hech qachon
+              muzlatilgan holda qovurilmaydi va doim yangi yog'da tayyorlanadi.
             </p>
 
             <ol class="process-steps">
               <li class="process-step">
                 <span class="step-index">01.</span>
-                <div class="step-body">
-                  <h3 class="step-title">Raqamni tanlash va bron qilish</h3>
+                <div>
+                  <h3 class="step-title">Buyurtma berilgach pishiriladi</h3>
                   <p class="step-text">
-                    Katalogdan tayyor raqamni tanlang yoki konstruktor orqali buyurtma qoldiring. Tanlangan
-                    raqam siz uchun 24 soatga band qilinadi.
+                    Tanlagan basket yoki burgeringiz saytda tasdiqlangan soniyadan boshlab oshxonaga uzatiladi.
                   </p>
                 </div>
               </li>
               <li class="process-step">
                 <span class="step-index">02.</span>
-                <div class="step-body">
-                  <h3 class="step-title">Hujjatlarni tekshirish va shartnoma</h3>
+                <div>
+                  <h3 class="step-title">Maxsus termo-qadoqlash</h3>
                   <p class="step-text">
-                    Mutaxassislarimiz pasport va texpasport ma'lumotlari asosida auksion sertifikati
-                    hamda oldi-sotdi shartnomasini tayyorlaydi.
+                    Qarsildoq qobiq yumshab ketmasligi uchun havo aylanuvchi maxsus qutilar va termo-sumkalardan foydalanamiz.
                   </p>
                 </div>
               </li>
               <li class="process-step">
                 <span class="step-index">03.</span>
-                <div class="step-body">
-                  <h3 class="step-title">YHXBB bo'limida nomingizga o'tkazish</h3>
+                <div>
+                  <h3 class="step-title">30 daqiqa ichida eshikgacha</h3>
                   <p class="step-text">
-                    Navbatsiz hamrohlik xizmati bilan yangi texpasport va metall davlat raqami
-                    qo'lingizga topshiriladi.
+                    Eng yaqin KFC filialidan kuryer buyurtmangizni o'rtacha yarim soat ichida yetkazib beradi.
                   </p>
                 </div>
               </li>
             </ol>
+          </div>
+
+          <div id="filiallar" class="branches-col">
+            <p class="section-kicker">Toshkent va hududlar</p>
+            <h2 class="section-title">Asosiy filiallarimiz</h2>
+            <div class="branches-list">
+              <div class="branch-row">
+                <div>
+                  <div class="branch-name">KFC Tashkent City</div>
+                  <div class="branch-address">Bobur ko'chasi, Tashkent City Mall, 1-qavat</div>
+                </div>
+                <span class="branch-hours">10:00 – 23:00</span>
+              </div>
+              <div class="branch-row">
+                <div>
+                  <div class="branch-name">KFC Chorsu</div>
+                  <div class="branch-address">Beruniy shoh ko'chasi, 4 · Chorsu metro bekati</div>
+                </div>
+                <span class="branch-hours">09:00 – 23:30</span>
+              </div>
+              <div class="branch-row">
+                <div>
+                  <div class="branch-name">KFC Minor</div>
+                  <div class="branch-address">Amir Temur shoh ko'chasi, 95 · Minor bekati</div>
+                </div>
+                <span class="branch-hours">09:00 – 00:00</span>
+              </div>
+              <div class="branch-row">
+                <div>
+                  <div class="branch-name">KFC Samarqand Darvoza</div>
+                  <div class="branch-address">Qoratosh ko'chasi, 5A · 4-qavat fudkort</div>
+                </div>
+                <span class="branch-hours">10:00 – 22:30</span>
+              </div>
+              <div class="branch-row">
+                <div>
+                  <div class="branch-name">KFC Sergeli</div>
+                  <div class="branch-address">Yangi Sergeli ko'chasi, 21 · Drive-Thru xizmati</div>
+                </div>
+                <span class="branch-hours">24 soat</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <!-- Footer -->
-    <footer id="aloqa" class="site-footer">
+    <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand-col">
-          <a href="#top" class="brand-wordmark">AvtoRaqam</a>
+        <div>
+          <a href="#top" class="brand-wordmark">KFC</a>
           <p class="footer-desc">
-            O'zbekiston bo'ylab eksklyuziv avto raqamlarni xavfsiz tanlash va rasmiylashtirish platformasi.
+            Original va achchiq retseptdagi qarsildoq tovuq taomlari. O'zbekiston bo'ylab tezkor yetkazib berish xizmati.
           </p>
         </div>
 
         <div class="footer-links-col">
-          <div class="footer-col-title">Bo'limlar</div>
-          <a href="#katalog" class="footer-link">Katalog</a>
-          <a href="#konstruktor" class="footer-link">Raqam konstruktori</a>
-          <a href="#jarayon" class="footer-link">Rasmiylashtirish tartibi</a>
+          <div class="footer-col-title">Navigatsiya</div>
+          <a href="#menyu" class="footer-link">Asosiy menyu</a>
+          <a href="#kombo" class="footer-link">Kombo konstruktori</a>
+          <a href="#yetkazish" class="footer-link">Yetkazib berish</a>
+          <a href="#filiallar" class="footer-link">Filiallar</a>
         </div>
 
         <div class="footer-contact-col">
-          <div class="footer-col-title">Ofis va aloqa</div>
-          <p class="footer-contact-line">Toshkent sh., Amir Temur shoh ko'chasi, 108</p>
-          <p class="footer-contact-line">Ish vaqti: Dushanba — Shanba, 09:00 – 19:00</p>
-          <a href="tel:+998712004500" class="footer-phone">+998 71 200 45 00</a>
+          <div class="footer-col-title">Aloqa markazi</div>
+          <p class="footer-contact-line">Har kuni: 09:00 – 02:00</p>
+          <p class="footer-contact-line">Toshkent, Samarqand, Andijon, Farg'ona</p>
+          <a href="tel:+998781400000" class="footer-phone">+998 78 140 00 00</a>
         </div>
       </div>
 
       <div class="container footer-bottom">
-        <span>© 2026 AvtoRaqam. Barcha huquqlar himoyalangan.</span>
-        <span>O'z DSt 640 standarti asosida</span>
+        <span>© 2026 KFC O'zbekiston. Barcha huquqlar himoyalangan.</span>
+        <span>Halol standartlari asosida tayyorlanadi</span>
       </div>
     </footer>
 
     <!-- Product Detail Modal (PDP) -->
     <div id="pdp-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pdp-title">
-      <div class="modal-dialog pdp-dialog">
+      <div class="modal-dialog">
         <button type="button" class="modal-close-btn" id="pdp-close-btn" aria-label="Yopish">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -440,12 +411,8 @@
         </button>
 
         <div class="pdp-grid">
-          <div class="pdp-stage" id="pdp-stage" data-surface="light">
-            <div class="pdp-stage-controls">
-              <button type="button" class="surface-btn is-active" data-pdp-surface="light">Yorug' fon</button>
-              <button type="button" class="surface-btn" data-pdp-surface="dark">Qora kuzov</button>
-            </div>
-            <div id="pdp-plate-render" class="pdp-plate-wrap"></div>
+          <div class="pdp-media">
+            <img id="pdp-img" src="" alt="" referrerpolicy="no-referrer" class="pdp-img" />
           </div>
 
           <div class="pdp-info">
@@ -454,10 +421,23 @@
             <p class="pdp-price" id="pdp-price"></p>
             <p class="pdp-description" id="pdp-description"></p>
 
-            <dl class="pdp-specs" id="pdp-specs"></dl>
+            <div class="pdp-options">
+              <div class="form-group">
+                <span class="form-label">Ta'm tanlovi</span>
+                <div class="spice-segmented" id="pdp-spice-group">
+                  <button type="button" class="spice-btn is-active" data-pdp-spice="Original">Original</button>
+                  <button type="button" class="spice-btn" data-pdp-spice="Achchiq">Achchiq</button>
+                </div>
+              </div>
+            </div>
 
-            <div class="pdp-actions">
-              <button type="button" id="pdp-add-btn" class="btn-primary full-width">Savatga qo'shish</button>
+            <div class="pdp-buy-row">
+              <div class="qty-stepper" aria-label="Miqdor">
+                <button type="button" id="pdp-qty-minus" class="qty-btn" aria-label="Kamaytirish">−</button>
+                <span id="pdp-qty-val" class="qty-val">1</span>
+                <button type="button" id="pdp-qty-plus" class="qty-btn" aria-label="Ko'paytirish">+</button>
+              </div>
+              <button type="button" id="pdp-add-btn" class="btn-primary pdp-add-cta">Savatga qo'shish</button>
             </div>
           </div>
         </div>
@@ -474,7 +454,7 @@
         aria-labelledby="cart-drawer-title"
       >
         <div class="drawer-header">
-          <h2 id="cart-drawer-title" class="drawer-title">Tanlangan raqamlar</h2>
+          <h2 id="cart-drawer-title" class="drawer-title">Buyurtma savati</h2>
           <button type="button" id="close-cart-btn" class="modal-close-btn" aria-label="Savatni yopish">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -483,41 +463,41 @@
           </button>
         </div>
 
-        <div class="drawer-body" id="cart-drawer-body">
+        <div class="drawer-body">
           <div id="cart-items-view">
+            <div id="delivery-threshold-note" class="delivery-note"></div>
             <div id="cart-items-list" class="cart-items-list"></div>
-
             <div id="cart-empty-state" class="cart-empty" hidden>
-              <p class="cart-empty-title">Savat hozircha bo'sh</p>
-              <p class="cart-empty-text">Katalogdan yoqqan avto raqamni tanlang yoki konstruktorda yarating.</p>
+              <p class="cart-empty-title">Savatingiz bo'sh</p>
+              <p class="cart-empty-text">Menyudan yoqtirgan basket, burger yoki komboni tanlang.</p>
             </div>
           </div>
 
           <form id="checkout-form" class="checkout-form" hidden novalidate>
             <button type="button" id="back-to-cart-btn" class="text-back-btn">← Savatga qaytish</button>
-            <h3 class="checkout-heading">Buyurtmani rasmiylashtirish</h3>
+            <h3 class="checkout-heading">Yetkazib berish ma'lumotlari</h3>
 
             <div class="form-group">
-              <label for="customer-name" class="form-label">Ism va familiya</label>
-              <input type="text" id="customer-name" class="text-input" placeholder="Masalan: Jasur Karimov" required />
+              <label for="customer-name" class="form-label">Ismingiz</label>
+              <input type="text" id="customer-name" class="text-input" placeholder="Masalan: Azizbek Rahimov" required />
             </div>
 
             <div class="form-group">
-              <label for="customer-phone" class="form-label">Telefon raqami</label>
+              <label for="customer-phone" class="form-label">Telefon raqamingiz</label>
               <input type="tel" id="customer-phone" class="text-input mono-input" placeholder="+998 90 123 45 67" required />
             </div>
 
             <div class="form-group">
-              <label for="customer-region" class="form-label">Rasmiylashtirish hududi</label>
-              <input type="text" id="customer-region" class="text-input" placeholder="Toshkent shahri, Yunusobod tumani" required />
+              <label for="customer-address" class="form-label">Yetkazish manzili</label>
+              <input type="text" id="customer-address" class="text-input" placeholder="Chilonzor tumani, 7-kvartal, 14-uy" required />
             </div>
 
             <div class="form-group">
-              <label for="payment-method" class="form-label">To'lov usuli</label>
+              <label for="payment-method" class="form-label">To'lov turi</label>
               <select id="payment-method" class="select-input full-width">
-                <option value="Ofisda naqd yoki karta">Ofisda naqd yoki karta orqali</option>
-                <option value="Click / Payme">Click / Payme orqali oldindan band qilish</option>
-                <option value="Bank o'tkazmasi">Bank o'tkazmasi (yuridik shaxslar uchun)</option>
+                <option value="Kuryerga naqd">Kuryerga naqd pul orqali</option>
+                <option value="Click / Payme">Click / Payme orqali onlayn</option>
+                <option value="Uzcard / Humo terminal">Kuryer terminaliga karta orqali</option>
               </select>
             </div>
 
@@ -528,27 +508,36 @@
 
           <div id="order-success-view" class="order-success" hidden>
             <div class="order-success-icon" aria-hidden="true">✓</div>
-            <h3 class="order-success-title" id="order-confirm-code">Buyurtma qabul qilindi</h3>
+            <h3 class="order-success-title" id="order-confirm-code">Buyurtma tasdiqlandi</h3>
             <p class="order-success-desc" id="order-confirm-desc"></p>
             <div class="order-receipt" id="order-receipt-summary"></div>
-            <button type="button" id="order-done-btn" class="btn-primary full-width">Katalogga qaytish</button>
+            <button type="button" id="order-done-btn" class="btn-primary full-width">Menyuga qaytish</button>
           </div>
         </div>
 
         <div class="drawer-footer" id="cart-drawer-footer">
-          <div class="cart-subtotal-row">
-            <span class="cart-subtotal-label">Jami summa</span>
-            <span class="cart-subtotal-value" id="cart-subtotal">0 so'm</span>
+          <div class="cart-summary-rows">
+            <div class="cart-summary-row">
+              <span>Taomlar</span>
+              <span id="cart-items-subtotal">0 so'm</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Yetkazib berish</span>
+              <span id="cart-delivery-fee">15 000 so'm</span>
+            </div>
+            <div class="cart-subtotal-row">
+              <span class="cart-subtotal-label">Jami to'lov</span>
+              <span class="cart-subtotal-value" id="cart-total">0 so'm</span>
+            </div>
           </div>
-          <p class="cart-note">Narx ichiga rasmiylashtirish maslahati va hujjat tayyorlash kiradi.</p>
           <button type="button" id="proceed-checkout-btn" class="btn-primary full-width">
-            Rasmiylashtirishga o'tish
+            Buyurtma berish
           </button>
         </div>
       </aside>
     </div>
 
-    <!-- Subtle Live Feedback Toast -->
+    <!-- Live Feedback Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <script type="module" src="/src/app.js"></script>

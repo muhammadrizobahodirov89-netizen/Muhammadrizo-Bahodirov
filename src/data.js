@@ -1,251 +1,170 @@
-export const REGIONS = {
-  '01': 'Toshkent shahri',
-  '10': 'Toshkent viloyati',
-  '20': 'Sirdaryo viloyati',
-  '25': 'Jizzax viloyati',
-  '30': 'Samarqand viloyati',
-  '40': "Farg'ona viloyati",
-  '50': 'Namangan viloyati',
-  '60': 'Andijon viloyati',
-  '70': 'Qashqadaryo viloyati',
-  '75': 'Surxondaryo viloyati',
-  '80': 'Buxoro viloyati',
-  '85': 'Navoiy viloyati',
-  '90': 'Xorazm viloyati',
-  '95': "Qoraqalpog'iston Resp.",
+export const IMAGES = {
+  heroBucket: '/src/assets/images/kfc_hero_bucket_1796271891352.jpg',
+  bucket: '/src/assets/images/kfc_menu_bucket_1796271892171.jpg',
+  burger: '/src/assets/images/kfc_menu_burger_1796271892136.jpg',
+  twister: '/src/assets/images/kfc_menu_twister_1796271891819.jpg',
+  combo: '/src/assets/images/kfc_menu_combo_1796271892053.jpg',
+  wings: '/src/assets/images/kfc_menu_wings_1796271892749.jpg',
 };
 
 export const CATEGORY_LABELS = {
-  oltin: 'Oltin seriya',
-  kozgu: "Ko'zgu",
-  'ketma-ket': 'Ketma-ket',
-  yuridik: 'Yuridik',
+  basket: 'Basketlar',
+  burger: 'Burgerlar',
+  tvister: 'Tvisterlar',
+  kombo: 'Kombo',
+  qanot: 'Qanotchalar',
 };
 
-export const HERO_FEATURED_PLATE = {
-  id: 'ar-01-z001zz',
-  region: '01',
-  format: 'individual',
-  letter1: 'Z',
-  digits: '001',
-  letters2: 'ZZ',
-  category: 'oltin',
-  price: 115000000,
-  transferTime: '24 soat',
-  description:
-    "Bir xil bosh va yakuniy harflar hamda 001 raqami uyg'unlashgan Toshkent shahridagi eng nufuzli kombinatsiyalardan biri.",
-};
-
-export const PLATES = [
+export const MENU_ITEMS = [
   {
-    id: 'ar-01-a777aa',
-    region: '01',
-    format: 'individual',
-    letter1: 'A',
-    digits: '777',
-    letters2: 'AA',
-    category: 'oltin',
-    price: 145000000,
-    transferTime: '24 soat',
+    id: 'sanders-basket-l',
+    title: 'Sanders Basket L',
+    category: 'basket',
+    spice: 'original',
+    calories: '1420 kkal',
+    portion: '12 dona',
+    price: 119000,
+    image: IMAGES.bucket,
     description:
-      "Toshkent shahrining klassik oltin kombinatsiyasi. Uchta bir xil yettilik va to'liq A seriyasi bilan ajralib turadi.",
+      "6 ta qarsildoq tovuq oyog'i, 6 ta qanotcha va 2 ta tanlangan sous. 3-4 kishilik davra uchun ideal to'plam.",
   },
   {
-    id: 'ar-01-777aaa',
-    region: '01',
-    format: 'legal',
-    digits: '777',
-    letters3: 'AAA',
-    category: 'yuridik',
-    price: 168000000,
-    transferTime: '24 soat',
+    id: 'duet-basket-s',
+    title: 'Duet Basket',
+    category: 'basket',
+    spice: 'spicy',
+    calories: '980 kkal',
+    portion: '8 dona + Fri',
+    price: 89000,
+    image: IMAGES.heroBucket,
     description:
-      'Yuridik shaxslar va korporativ avtoparklar uchun mo‘ljallangan nufuzli 777 AAA davlat raqami.',
+      "4 ta achchiq qanotcha, 4 ta strips va katta porsiyali kartoshka fri. Ikki kishilik to'yimli kechki ovqat.",
   },
   {
-    id: 'ar-01-o007oo',
-    region: '01',
-    format: 'individual',
-    letter1: 'O',
-    digits: '007',
-    letters2: 'OO',
-    category: 'oltin',
-    price: 96000000,
-    transferTime: '24 soat',
+    id: 'zinger-burger',
+    title: 'Zinger Burger',
+    category: 'burger',
+    spice: 'spicy',
+    calories: '510 kkal',
+    portion: '215 g',
+    price: 39000,
+    image: IMAGES.burger,
     description:
-      "Simmetrik O harflari va 007 raqami uyg'unligi. Zamonaviy sedan va krossoverlar uchun mukammal tanlov.",
+      "Achchiq ziravorlarda qovurilgan butun tovuq filesi, chedder pishlog'i, aysberg salati va qora murchli mayonez.",
   },
   {
-    id: 'ar-10-m555mm',
-    region: '10',
-    format: 'individual',
-    letter1: 'M',
-    digits: '555',
-    letters2: 'MM',
-    category: 'oltin',
-    price: 68000000,
-    transferTime: '1 ish kuni',
+    id: 'shefburger-original',
+    title: 'Shefburger Original',
+    category: 'burger',
+    spice: 'original',
+    calories: '465 kkal',
+    portion: '205 g',
+    price: 34000,
+    image: IMAGES.burger,
     description:
-      "Toshkent viloyati uchun bir xil M seriyasi va 555 raqamli to'plam. Hujjatlar to'liq tayyor holatda.",
+      "11 xil ziravorli yumshoq tovuq filesi, pishirilgan briosh bulochkasi, yangi salat bargi va maxsus Sezar sousi.",
   },
   {
-    id: 'ar-01-x707xx',
-    region: '01',
-    format: 'individual',
-    letter1: 'X',
-    digits: '707',
-    letters2: 'XX',
-    category: 'kozgu',
-    price: 52000000,
-    transferTime: '24 soat',
+    id: 'twister-original',
+    title: 'Tvister Original',
+    category: 'tvister',
+    spice: 'original',
+    calories: '430 kkal',
+    portion: '195 g',
+    price: 36000,
+    image: IMAGES.twister,
     description:
-      "Ko'zgu shaklidagi 707 raqami va bir xil X harflari bilan muvozanatli ko'rinishga ega davlat raqami.",
+      'Qizdirilgan bug‘doy tortilyasida ikkita qarsildoq strips, yangi pomidor bo‘laklari, salat va sarimsoqli sous.',
   },
   {
-    id: 'ar-01-001vip',
-    region: '01',
-    format: 'legal',
-    digits: '001',
-    letters3: 'VIP',
-    category: 'yuridik',
-    price: 132000000,
-    transferTime: '24 soat',
+    id: 'boksmaster-spicy',
+    title: 'Boksmaster Achchiq',
+    category: 'tvister',
+    spice: 'spicy',
+    calories: '640 kkal',
+    portion: '265 g',
+    price: 44000,
+    image: IMAGES.twister,
     description:
-      'Kompaniya rahbariyati avtomobillari uchun rasmiy 001 VIP yuridik seriyadagi noyob raqam.',
+      "Xashbraun kartoshka kotleti, achchiq tovuq filesi, pishloq bo'lagi va yangi sabzavotlar uyg'unlashgan yirik roll.",
   },
   {
-    id: 'ar-30-s123ss',
-    region: '30',
-    format: 'individual',
-    letter1: 'S',
-    digits: '123',
-    letters2: 'SS',
-    category: 'ketma-ket',
-    price: 29500000,
-    transferTime: '1 ish kuni',
+    id: 'tenders-kombo',
+    title: 'Tenders Kombo',
+    category: 'kombo',
+    spice: 'original',
+    calories: '860 kkal',
+    portion: '4 strips + Fri + Cola',
+    price: 59000,
+    image: IMAGES.combo,
     description:
-      "Samarqand viloyati uchun ketma-ket o'sib boruvchi 123 raqami va bir xil S seriyali chiroyli nomer.",
+      "4 ta oltinrang strips, o'rta porsiyali kartoshka fri, yangi koulslou salati va muzdek Coca-Cola 0.5L.",
   },
   {
-    id: 'ar-01-k808kk',
-    region: '01',
-    format: 'individual',
-    letter1: 'K',
-    digits: '808',
-    letters2: 'KK',
-    category: 'kozgu',
-    price: 47000000,
-    transferTime: '24 soat',
+    id: 'shef-kombo-l',
+    title: 'Shef Kombo L',
+    category: 'kombo',
+    spice: 'spicy',
+    calories: '940 kkal',
+    portion: 'Zinger + Fri + Cola',
+    price: 64000,
+    image: IMAGES.combo,
     description:
-      "Ko'zgu 808 raqami va uchta K harfi uyg'unligi. Tezkor notarial va YHXBB rasmiylashtiruvi kafolatlanadi.",
+      "Afsonaviy Zinger Burger, katta porsiyali qarsildoq kartoshka fri, pishloqli sous va salqin Coca-Cola.",
   },
   {
-    id: 'ar-60-a010aa',
-    region: '60',
-    format: 'individual',
-    letter1: 'A',
-    digits: '010',
-    letters2: 'AA',
-    category: 'kozgu',
-    price: 34000000,
-    transferTime: '1 ish kuni',
+    id: 'hot-wings-9',
+    title: 'Achchiq Qanotchalar (9 dona)',
+    category: 'qanot',
+    spice: 'spicy',
+    calories: '690 kkal',
+    portion: '9 dona + 2 sous',
+    price: 54000,
+    image: IMAGES.wings,
     description:
-      "Andijon viloyati hudud kodi bilan 010 ko'zgu kombinatsiyasi va sof A harflari.",
+      "KFC ning mashhur achchiq panirovkasida qovurilgan 9 ta qanotcha hamda sarimsoqli va chili souslar.",
   },
   {
-    id: 'ar-40-f456ff',
-    region: '40',
-    format: 'individual',
-    letter1: 'F',
-    digits: '456',
-    letters2: 'FF',
-    category: 'ketma-ket',
-    price: 24000000,
-    transferTime: '1 ish kuni',
+    id: 'strips-wings-mix',
+    title: 'Qanotcha va Fri Misk',
+    category: 'qanot',
+    spice: 'original',
+    calories: '720 kkal',
+    portion: '6 qanot + Fri',
+    price: 49000,
+    image: IMAGES.wings,
     description:
-      "Farg'ona viloyati uchun 456 ketma-ket raqamli va bir xil harfli hamyonbop eksklyuziv raqam.",
+      "Oltinrang qovurilgan tovuq qanotchalari, dengiz tuzi sepilgan kartoshka fri va ikkita maxsus sous.",
   },
   {
-    id: 'ar-80-500uzb',
-    region: '80',
-    format: 'legal',
-    digits: '500',
-    letters3: 'UZB',
-    category: 'yuridik',
-    price: 54000000,
-    transferTime: '2 ish kuni',
+    id: 'mega-basket-xl',
+    title: 'Mega Basket XL',
+    category: 'basket',
+    spice: 'original',
+    calories: '2150 kkal',
+    portion: '20 dona',
+    price: 169000,
+    image: IMAGES.bucket,
     description:
-      'Buxoro viloyati korxonalari uchun 500 UZB yaxlit raqami. Yuridik shaxs balansiga tezkor o‘tkaziladi.',
+      "Oila va do'stlar davrasi uchun katta savat: 8 ta tovuq oyog'i, 8 ta qanotcha, 4 ta strips va 3 ta sous.",
   },
   {
-    id: 'ar-90-b999bb',
-    region: '90',
-    format: 'individual',
-    letter1: 'B',
-    digits: '999',
-    letters2: 'BB',
-    category: 'oltin',
-    price: 61000000,
-    transferTime: '2 ish kuni',
+    id: 'double-cheese-burger',
+    title: 'Double Shef Burger',
+    category: 'burger',
+    spice: 'original',
+    calories: '620 kkal',
+    portion: '260 g',
+    price: 46000,
+    image: IMAGES.burger,
     description:
-      'Xorazm viloyati bo‘yicha eng talabgir 999 raqami va bir xil B harfli to‘liq komplekt.',
+      "Ikki qavat qarsildoq tovuq filesi, ikki hissa eritilgan chedder pishlog'i va xushbo'y sousli to'yimli burger.",
   },
 ];
 
-export function formatPlateTitle(plate) {
-  if (plate.format === 'legal') {
-    return `${plate.region} ${plate.digits} ${plate.letters3}`;
-  }
-  return `${plate.region} ${plate.letter1} ${plate.digits} ${plate.letters2}`;
-}
+export const FREE_DELIVERY_THRESHOLD = 150000;
+export const DELIVERY_FEE = 15000;
 
 export function formatUzs(amount) {
   return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} so'm`;
-}
-
-export function estimateCustomPlatePrice(config) {
-  let base = 8500000;
-  const digits = config.digits || '000';
-  const allSameDigits = digits.length === 3 && digits[0] === digits[1] && digits[1] === digits[2];
-  const isRoundHundred = digits.length === 3 && digits.endsWith('00');
-  const isZeroPrefix = digits === '001' || digits === '007' || digits === '010' || digits === '070';
-  const isMirror = digits.length === 3 && digits[0] === digits[2] && digits[0] !== digits[1];
-  const isSequence = digits === '123' || digits === '234' || digits === '345' || digits === '456' || digits === '567' || digits === '678' || digits === '789';
-
-  if (allSameDigits) {
-    base += digits === '777' ? 62000000 : 44000000;
-  } else if (isZeroPrefix) {
-    base += digits === '001' ? 54000000 : 32000000;
-  } else if (isRoundHundred) {
-    base += 21000000;
-  } else if (isMirror) {
-    base += 16000000;
-  } else if (isSequence) {
-    base += 14000000;
-  }
-
-  if (config.format === 'legal') {
-    const l3 = config.letters3 || '';
-    const same3 = l3.length === 3 && l3[0] === l3[1] && l3[1] === l3[2];
-    base += same3 ? 28000000 : 12000000;
-    if (l3 === 'VIP' || l3 === 'UZB') {
-      base += 18000000;
-    }
-  } else {
-    const l1 = config.letter1 || '';
-    const l2 = config.letters2 || '';
-    if (l1 && l2.length === 2 && l1 === l2[0] && l1 === l2[1]) {
-      base += 24000000;
-    } else if (l2.length === 2 && l2[0] === l2[1]) {
-      base += 9000000;
-    }
-  }
-
-  if (config.region === '01') {
-    base = Math.round(base * 1.2);
-  } else if (config.region === '10' || config.region === '30') {
-    base = Math.round(base * 1.05);
-  }
-
-  return Math.round(base / 500000) * 500000;
 }

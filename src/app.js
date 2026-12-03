@@ -1,30 +1,24 @@
 import {
   CATEGORY_LABELS,
-  HERO_FEATURED_PLATE,
-  PLATES,
-  REGIONS,
-  estimateCustomPlatePrice,
-  formatPlateTitle,
+  DELIVERY_FEE,
+  FREE_DELIVERY_THRESHOLD,
+  IMAGES,
+  MENU_ITEMS,
   formatUzs,
 } from './data.js';
 
-const CART_STORAGE_KEY = 'avtoraqam_cart_v1';
+const CART_STORAGE_KEY = 'kfc_uz_cart_v1';
 
 const state = {
   category: 'all',
-  region: 'all',
+  spice: 'all',
   search: '',
   sort: 'featured',
   cart: loadCart(),
-  activePdpId: null,
-  builder: {
-    format: 'individual',
-    region: '01',
-    letter1: 'Z',
-    digits: '777',
-    letters2: 'ZZ',
-    letters3: 'AAA',
-  },
+  pdpItem: null,
+  pdpSpice: 'Original',
+  pdpQty: 1,
+  comboSpice: 'Original',
 };
 
 function loadCart() {
@@ -42,7 +36,7 @@ function saveCart() {
   try {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
   } catch {
-    // Ignore storage quota errors in restricted browsing modes
+    // Ignore storage errors
   }
 }
 
@@ -53,31 +47,6 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function renderUzPlate(plate, size = 'md') {
-  const region = escapeHtml(plate.region || '01');
-  const mainHtml =
-    plate.format === 'legal'
-      ? `<span class="uz-plate-digits">${escapeHtml(plate.digits)}</span><span class="uz-plate-letters">${escapeHtml(plate.letters3)}</span>`
-      : `<span class="uz-plate-letters">${escapeHtml(plate.letter1)}</span><span class="uz-plate-digits">${escapeHtml(plate.digits)}</span><span class="uz-plate-letters">${escapeHtml(plate.letters2)}</span>`;
-
-  return `
-    <div class="uz-plate uz-plate--${size}" aria-label="Davlat raqami ${escapeHtml(formatPlateTitle(plate))}">
-      <div class="uz-plate-region">${region}</div>
-      <div class="uz-plate-main">${mainHtml}</div>
-      <div class="uz-plate-flag-col" aria-hidden="true">
-        <span class="uz-flag-icon">
-          <span class="uz-flag-blue"></span>
-          <span class="uz-flag-red"></span>
-          <span class="uz-flag-white"></span>
-          <span class="uz-flag-red"></span>
-          <span class="uz-flag-green"></span>
-        </span>
-        <span class="uz-code-text">UZ</span>
-      </div>
-    </div>
-  `;
 }
 
 let toastTimer = null;
@@ -91,120 +60,119 @@ function showToast(message) {
   }
   toastTimer = window.setTimeout(() => {
     toastEl.hidden = true;
-  }, 2600);
+  }, 2400);
 }
 
-function isInCart(plateId) {
-  return state.cart.some((item) => item.id === plateId);
-}
-
-function addToCart(plate) {
-  if (isInCart(plate.id)) {
-    showToast(`${formatPlateTitle(plate)} allaqachon savatda`);
-    return;
+function addToCart(item, qty = 1, spiceLabel = '') {
+  const variantKey = spiceLabel ? `${item.id}__${spiceLabel}` : item.id;
+  const existing = state.cart.find((entry) => entry.key === variantKey);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    state.cart.push({
+      key: variantKey,
+      id: item.id,
+      title: item.title,
+      price: item.price,
+      image: item.image,
+      meta: spiceLabel || (item.spice === 'spicy' ? 'Achchiq' : 'Original'),
+      qty,
+    });
   }
-  state.cart.push({ ...plate });
   saveCart();
   updateCartUI();
-  renderCatalog();
-  showToast(`${formatPlateTitle(plate)} savatga qo'shildi`);
+  renderMenu();
+  showToast(`${item.title} savatga qo'shildi`);
 }
 
-function removeFromCart(plateId) {
-  state.cart = state.cart.filter((item) => item.id !== plateId);
+function changeCartQty(key, delta) {
+  const entry = state.cart.find((item) => item.key === key);
+  if (!entry) return;
+  entry.qty += delta;
+  if (entry.qty <= 0) {
+    state.cart = state.cart.filter((item) => item.key !== key);
+  }
   saveCart();
   updateCartUI();
-  renderCatalog();
+  renderMenu();
 }
 
-function getFilteredPlates() {
-  const query = state.search.trim().toUpperCase();
-  const filtered = PLATES.filter((plate) => {
-    if (state.category !== 'all' && plate.category !== state.category) {
+function getFilteredMenu() {
+  const q = state.search.trim().toLowerCase();
+  const list = MENU_ITEMS.filter((item) => {
+    if (state.category !== 'all' && item.category !== state.category) {
       return false;
     }
-    if (state.region !== 'all' && plate.region !== state.region) {
+    if (state.spice !== 'all' && item.spice !== state.spice) {
       return false;
     }
-    if (query) {
-      const fullTitle = formatPlateTitle(plate).toUpperCase().replace(/\s+/g, '');
-      const normalizedQuery = query.replace(/\s+/g, '');
-      const regionName = (REGIONS[plate.region] || '').toUpperCase();
-      return fullTitle.includes(normalizedQuery) || regionName.includes(query);
+    if (q) {
+      const hay = `${item.title} ${item.description} ${CATEGORY_LABELS[item.category] || ''}`.toLowerCase();
+      return hay.includes(q);
     }
     return true;
   });
 
   if (state.sort === 'price-asc') {
-    filtered.sort((a, b) => a.price - b.price);
+    list.sort((a, b) => a.price - b.price);
   } else if (state.sort === 'price-desc') {
-    filtered.sort((a, b) => b.price - a.price);
+    list.sort((a, b) => b.price - a.price);
   }
 
-  return filtered;
+  return list;
 }
 
-function renderHeroFeaturedPlate() {
-  const container = document.getElementById('hero-featured-plate');
-  if (!container) return;
-  container.innerHTML = renderUzPlate(HERO_FEATURED_PLATE, 'md');
-  container.style.cursor = 'pointer';
-  container.setAttribute('role', 'button');
-  container.setAttribute('tabindex', '0');
-  container.setAttribute('aria-label', `${formatPlateTitle(HERO_FEATURED_PLATE)} tafsilotlarini ko'rish`);
-  container.addEventListener('click', () => openPdpModal(HERO_FEATURED_PLATE));
-  container.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openPdpModal(HERO_FEATURED_PLATE);
-    }
-  });
-}
+function renderMenu() {
+  const grid = document.getElementById('menu-grid');
+  const emptyEl = document.getElementById('menu-empty');
+  const countEl = document.getElementById('menu-results-count');
+  if (!grid || !emptyEl || !countEl) return;
 
-function renderCatalog() {
-  const grid = document.getElementById('catalog-grid');
-  const emptyState = document.getElementById('catalog-empty');
-  const countEl = document.getElementById('catalog-results-count');
-  if (!grid || !emptyState || !countEl) return;
-
-  const items = getFilteredPlates();
-  countEl.textContent = `${items.length} ta raqam topildi`;
+  const items = getFilteredMenu();
+  countEl.textContent = `${items.length} ta taom`;
 
   if (items.length === 0) {
     grid.innerHTML = '';
-    emptyState.hidden = false;
+    emptyEl.hidden = false;
     return;
   }
 
-  emptyState.hidden = true;
+  emptyEl.hidden = true;
   grid.innerHTML = items
-    .map((plate) => {
-      const title = formatPlateTitle(plate);
-      const regionName = REGIONS[plate.region] || plate.region;
-      const categoryLabel = CATEGORY_LABELS[plate.category] || plate.category;
-      const added = isInCart(plate.id);
+    .map((item) => {
+      const categoryLabel = CATEGORY_LABELS[item.category] || item.category;
+      const spiceLabel = item.spice === 'spicy' ? 'Achchiq' : 'Original';
+      const inCartQty = state.cart
+        .filter((c) => c.id === item.id)
+        .reduce((sum, c) => sum + c.qty, 0);
 
       return `
-        <article class="plate-card" data-plate-id="${escapeHtml(plate.id)}">
-          <div class="plate-card-stage" data-action="inspect" data-id="${escapeHtml(plate.id)}">
-            ${renderUzPlate(plate, 'md')}
+        <article class="dish-card" data-id="${escapeHtml(item.id)}">
+          <div class="dish-card-media" data-action="inspect" data-id="${escapeHtml(item.id)}">
+            <img
+              src="${escapeHtml(item.image)}"
+              alt="${escapeHtml(item.title)}"
+              referrerpolicy="no-referrer"
+              class="dish-card-img"
+            />
           </div>
-          <div class="plate-card-body">
-            <p class="plate-card-meta">${escapeHtml(regionName)} · ${escapeHtml(categoryLabel)} · Mavjud</p>
-            <h3 class="plate-card-title">${escapeHtml(title)}</h3>
-            <div class="plate-card-footer">
-              <span class="plate-card-price">${escapeHtml(formatUzs(plate.price))}</span>
-              <div class="plate-card-actions">
-                <button type="button" class="btn-card-detail" data-action="inspect" data-id="${escapeHtml(plate.id)}">
+          <div class="dish-card-body">
+            <p class="dish-card-meta">${escapeHtml(categoryLabel)} · ${escapeHtml(spiceLabel)} · ${escapeHtml(item.calories)}</p>
+            <h3 class="dish-card-title">${escapeHtml(item.title)}</h3>
+            <p class="dish-card-desc">${escapeHtml(item.description)}</p>
+            <div class="dish-card-footer">
+              <span class="dish-card-price">${escapeHtml(formatUzs(item.price))}</span>
+              <div class="dish-card-actions">
+                <button type="button" class="btn-card-detail" data-action="inspect" data-id="${escapeHtml(item.id)}">
                   Batafsil
                 </button>
                 <button
                   type="button"
-                  class="btn-card-add ${added ? 'is-added' : ''}"
+                  class="btn-card-add ${inCartQty > 0 ? 'is-added' : ''}"
                   data-action="add"
-                  data-id="${escapeHtml(plate.id)}"
+                  data-id="${escapeHtml(item.id)}"
                 >
-                  ${added ? 'Savatda' : 'Savatga'}
+                  ${inCartQty > 0 ? `Savatda (${inCartQty})` : 'Savatga'}
                 </button>
               </div>
             </div>
@@ -215,44 +183,32 @@ function renderCatalog() {
     .join('');
 }
 
-function openPdpModal(plate) {
+function openPdpModal(item) {
   const modal = document.getElementById('pdp-modal');
-  const plateWrap = document.getElementById('pdp-plate-render');
+  const imgEl = document.getElementById('pdp-img');
   const kickerEl = document.getElementById('pdp-kicker');
   const titleEl = document.getElementById('pdp-title');
   const priceEl = document.getElementById('pdp-price');
   const descEl = document.getElementById('pdp-description');
-  const specsEl = document.getElementById('pdp-specs');
-  const addBtn = document.getElementById('pdp-add-btn');
+  const qtyEl = document.getElementById('pdp-qty-val');
 
-  if (!modal || !plateWrap || !kickerEl || !titleEl || !priceEl || !descEl || !specsEl || !addBtn) {
-    return;
-  }
+  if (!modal || !imgEl || !kickerEl || !titleEl || !priceEl || !descEl || !qtyEl) return;
 
-  state.activePdpId = plate.id;
-  const regionName = REGIONS[plate.region] || plate.region;
-  const formatLabel = plate.format === 'legal' ? 'Yuridik shaxs' : 'Jismoniy shaxs';
-  const categoryLabel = CATEGORY_LABELS[plate.category] || 'Maxsus';
+  state.pdpItem = item;
+  state.pdpQty = 1;
+  state.pdpSpice = item.spice === 'spicy' ? 'Achchiq' : 'Original';
 
-  plateWrap.innerHTML = renderUzPlate(plate, 'lg');
-  kickerEl.textContent = `${regionName} (${plate.region}) · ${categoryLabel}`;
-  titleEl.textContent = formatPlateTitle(plate);
-  priceEl.textContent = formatUzs(plate.price);
-  descEl.textContent = plate.description;
+  imgEl.src = item.image;
+  imgEl.alt = item.title;
+  kickerEl.textContent = `${CATEGORY_LABELS[item.category] || ''} · ${item.portion} · ${item.calories}`;
+  titleEl.textContent = item.title;
+  priceEl.textContent = formatUzs(item.price);
+  descEl.textContent = item.description;
+  qtyEl.textContent = '1';
 
-  specsEl.innerHTML = `
-    <div class="pdp-spec-row"><dt>Hudud</dt><dd>${escapeHtml(regionName)} (${escapeHtml(plate.region)})</dd></div>
-    <div class="pdp-spec-row"><dt>Shaxs turi</dt><dd>${escapeHtml(formatLabel)}</dd></div>
-    <div class="pdp-spec-row"><dt>Toifa</dt><dd>${escapeHtml(categoryLabel)}</dd></div>
-    <div class="pdp-spec-row"><dt>Rasmiylashtirish</dt><dd>${escapeHtml(plate.transferTime)}</dd></div>
-    <div class="pdp-spec-row"><dt>Holati</dt><dd>Sotuvda mavjud</dd></div>
-  `;
-
-  addBtn.textContent = isInCart(plate.id) ? 'Savatga qo‘shilgan' : "Savatga qo'shish";
-  addBtn.onclick = () => {
-    addToCart(plate);
-    addBtn.textContent = 'Savatga qo‘shilgan';
-  };
+  document.querySelectorAll('[data-pdp-spice]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.getAttribute('data-pdp-spice') === state.pdpSpice);
+  });
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -262,7 +218,7 @@ function closePdpModal() {
   const modal = document.getElementById('pdp-modal');
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-  state.activePdpId = null;
+  state.pdpItem = null;
   document.body.style.overflow = '';
 }
 
@@ -270,17 +226,32 @@ function updateCartUI() {
   const countEl = document.getElementById('header-cart-count');
   const listEl = document.getElementById('cart-items-list');
   const emptyEl = document.getElementById('cart-empty-state');
-  const subtotalEl = document.getElementById('cart-subtotal');
+  const noteEl = document.getElementById('delivery-threshold-note');
+  const subtotalEl = document.getElementById('cart-items-subtotal');
+  const deliveryEl = document.getElementById('cart-delivery-fee');
+  const totalEl = document.getElementById('cart-total');
   const proceedBtn = document.getElementById('proceed-checkout-btn');
-  const footerEl = document.getElementById('cart-drawer-footer');
 
-  if (countEl) {
-    countEl.textContent = String(state.cart.length);
-  }
+  const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+  const itemsSubtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const isFreeDelivery = itemsSubtotal >= FREE_DELIVERY_THRESHOLD || itemsSubtotal === 0;
+  const deliveryFee = itemsSubtotal === 0 ? 0 : isFreeDelivery ? 0 : DELIVERY_FEE;
+  const grandTotal = itemsSubtotal + deliveryFee;
 
-  const total = state.cart.reduce((sum, item) => sum + item.price, 0);
-  if (subtotalEl) {
-    subtotalEl.textContent = formatUzs(total);
+  if (countEl) countEl.textContent = String(totalQty);
+  if (subtotalEl) subtotalEl.textContent = formatUzs(itemsSubtotal);
+  if (deliveryEl) deliveryEl.textContent = deliveryFee === 0 ? 'Bepul' : formatUzs(deliveryFee);
+  if (totalEl) totalEl.textContent = formatUzs(grandTotal);
+
+  if (noteEl) {
+    if (itemsSubtotal === 0) {
+      noteEl.textContent = `${formatUzs(FREE_DELIVERY_THRESHOLD)} dan yuqori buyurtmalarga yetkazib berish bepul.`;
+    } else if (itemsSubtotal >= FREE_DELIVERY_THRESHOLD) {
+      noteEl.textContent = 'Tabriklaymiz, buyurtmangiz uchun yetkazib berish bepul.';
+    } else {
+      const remaining = FREE_DELIVERY_THRESHOLD - itemsSubtotal;
+      noteEl.textContent = `Bepul yetkazish uchun yana ${formatUzs(remaining)} qo'shing.`;
+    }
   }
 
   if (proceedBtn) {
@@ -288,7 +259,7 @@ function updateCartUI() {
     proceedBtn.style.opacity = state.cart.length === 0 ? '0.5' : '1';
   }
 
-  if (!listEl || !emptyEl || !footerEl) return;
+  if (!listEl || !emptyEl) return;
 
   if (state.cart.length === 0) {
     listEl.innerHTML = '';
@@ -298,22 +269,34 @@ function updateCartUI() {
 
   emptyEl.hidden = true;
   listEl.innerHTML = state.cart
-    .map((item) => {
-      const regionName = REGIONS[item.region] || item.region;
-      const formatLabel = item.format === 'legal' ? 'Yuridik' : 'Jismoniy';
-      return `
+    .map(
+      (item) => `
         <div class="cart-item">
-          <div class="cart-item-left">
-            ${renderUzPlate(item, 'sm')}
-            <span class="cart-item-meta">${escapeHtml(regionName)} · ${escapeHtml(formatLabel)}</span>
-          </div>
-          <div class="cart-item-right">
-            <span class="cart-item-price">${escapeHtml(formatUzs(item.price))}</span>
-            <button type="button" class="cart-remove-btn" data-remove-id="${escapeHtml(item.id)}">O'chirish</button>
+          <img
+            src="${escapeHtml(item.image)}"
+            alt="${escapeHtml(item.title)}"
+            referrerpolicy="no-referrer"
+            class="cart-item-thumb"
+          />
+          <div class="cart-item-info">
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-title">${escapeHtml(item.title)}</div>
+                <div class="cart-item-meta">${escapeHtml(item.meta)}</div>
+              </div>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="cart-qty-mini">
+                <button type="button" data-cart-dec="${escapeHtml(item.key)}" aria-label="Kamaytirish">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-cart-inc="${escapeHtml(item.key)}" aria-label="Ko'paytirish">+</button>
+              </div>
+              <span class="cart-item-price">${escapeHtml(formatUzs(item.price * item.qty))}</span>
+            </div>
           </div>
         </div>
-      `;
-    })
+      `,
+    )
     .join('');
 }
 
@@ -322,7 +305,6 @@ function showCartView(viewName) {
   const checkoutForm = document.getElementById('checkout-form');
   const successView = document.getElementById('order-success-view');
   const footerEl = document.getElementById('cart-drawer-footer');
-
   if (!itemsView || !checkoutForm || !successView || !footerEl) return;
 
   itemsView.hidden = viewName !== 'cart';
@@ -347,42 +329,53 @@ function closeCartDrawer() {
   document.body.style.overflow = '';
 }
 
-function sanitizeLetters(val, maxLen) {
-  return val
-    .toUpperCase()
-    .replace(/[^A-Z]/g, '')
-    .slice(0, maxLen);
+function parseComboOption(selectId) {
+  const el = document.getElementById(selectId);
+  if (!el) return { id: '', label: '', price: 0 };
+  const [id, label, priceStr] = el.value.split('|');
+  return { id, label, price: Number(priceStr) || 0 };
 }
 
-function sanitizeDigits(val, maxLen) {
-  return val.replace(/[^0-9]/g, '').slice(0, maxLen);
-}
+function renderComboSummary() {
+  const main = parseComboOption('combo-main');
+  const side = parseComboOption('combo-side');
+  const drink = parseComboOption('combo-drink');
+  const sauce = parseComboOption('combo-sauce');
 
-function renderBuilderPreview() {
-  const livePlateEl = document.getElementById('builder-live-plate');
-  const metaEl = document.getElementById('builder-preview-meta');
-  const priceEl = document.getElementById('builder-price');
-  if (!livePlateEl || !metaEl || !priceEl) return;
+  const rawTotal = main.price + side.price + drink.price + sauce.price;
+  const discountedTotal = Math.round((rawTotal * 0.85) / 1000) * 1000;
 
-  const previewPlate = {
-    region: state.builder.region,
-    format: state.builder.format,
-    letter1: state.builder.letter1 || 'A',
-    digits: (state.builder.digits || '777').padStart(3, '0'),
-    letters2: (state.builder.letters2 || 'AA').padEnd(2, 'A'),
-    letters3: (state.builder.letters3 || 'AAA').padEnd(3, 'A'),
-  };
+  const oldEl = document.getElementById('combo-old-price');
+  const finalEl = document.getElementById('combo-final-price');
+  const spiceEl = document.getElementById('combo-preview-spice');
+  const listEl = document.getElementById('combo-summary-list');
 
-  livePlateEl.innerHTML = renderUzPlate(previewPlate, 'lg');
-  const regionName = REGIONS[previewPlate.region] || previewPlate.region;
-  const formatName = previewPlate.format === 'legal' ? 'Yuridik shaxs' : 'Jismoniy shaxs';
-  metaEl.textContent = `${regionName} · ${formatName}`;
+  if (oldEl) oldEl.textContent = formatUzs(rawTotal);
+  if (finalEl) finalEl.textContent = formatUzs(discountedTotal);
+  if (spiceEl) spiceEl.textContent = `${state.comboSpice} ta'm · 15% chegirma`;
 
-  const estimatedPrice = estimateCustomPlatePrice(previewPlate);
-  priceEl.textContent = formatUzs(estimatedPrice);
+  if (listEl) {
+    listEl.innerHTML = `
+      <li><span>Asosiy taom</span><strong>${escapeHtml(main.label)}</strong></li>
+      <li><span>Garnir</span><strong>${escapeHtml(side.label)}</strong></li>
+      <li><span>Ichimlik</span><strong>${escapeHtml(drink.label)}</strong></li>
+      <li><span>Sous</span><strong>${escapeHtml(sauce.label)}</strong></li>
+    `;
+  }
+
+  return { main, side, drink, sauce, discountedTotal };
 }
 
 function bindEvents() {
+  // Hero quick add
+  const heroAddBtn = document.getElementById('hero-quick-add');
+  if (heroAddBtn) {
+    heroAddBtn.addEventListener('click', () => {
+      const basket = MENU_ITEMS[0];
+      if (basket) addToCart(basket, 1, 'Original');
+    });
+  }
+
   // Category tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -393,76 +386,81 @@ function bindEvents() {
       btn.classList.add('is-active');
       btn.setAttribute('aria-selected', 'true');
       state.category = btn.getAttribute('data-category') || 'all';
-      renderCatalog();
+      renderMenu();
     });
   });
 
-  // Search, region, sort
-  const searchInput = document.getElementById('plate-search');
+  // Filters
+  const searchInput = document.getElementById('menu-search');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
-      renderCatalog();
+      renderMenu();
     });
   }
 
-  const regionSelect = document.getElementById('region-filter');
-  if (regionSelect) {
-    regionSelect.addEventListener('change', (e) => {
-      state.region = e.target.value;
-      renderCatalog();
+  const spiceSelect = document.getElementById('spice-filter');
+  if (spiceSelect) {
+    spiceSelect.addEventListener('change', (e) => {
+      state.spice = e.target.value;
+      renderMenu();
     });
   }
 
-  const sortSelect = document.getElementById('sort-filter');
+  const sortSelect = document.getElementById('menu-sort');
   if (sortSelect) {
     sortSelect.addEventListener('change', (e) => {
       state.sort = e.target.value;
-      renderCatalog();
+      renderMenu();
     });
   }
 
-  const resetBtn = document.getElementById('reset-filters-btn');
+  const resetBtn = document.getElementById('reset-menu-filters');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       state.category = 'all';
-      state.region = 'all';
+      state.spice = 'all';
       state.search = '';
       state.sort = 'featured';
       if (searchInput) searchInput.value = '';
-      if (regionSelect) regionSelect.value = 'all';
+      if (spiceSelect) spiceSelect.value = 'all';
       if (sortSelect) sortSelect.value = 'featured';
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         const isAll = btn.getAttribute('data-category') === 'all';
         btn.classList.toggle('is-active', isAll);
         btn.setAttribute('aria-selected', String(isAll));
       });
-      renderCatalog();
+      renderMenu();
     });
   }
 
-  // Catalog grid delegation
-  const catalogGrid = document.getElementById('catalog-grid');
-  if (catalogGrid) {
-    catalogGrid.addEventListener('click', (e) => {
+  // Menu grid clicks
+  const menuGrid = document.getElementById('menu-grid');
+  if (menuGrid) {
+    menuGrid.addEventListener('click', (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
       const action = target.getAttribute('data-action');
       const id = target.getAttribute('data-id');
-      const plate = PLATES.find((item) => item.id === id);
-      if (!plate) return;
+      const item = MENU_ITEMS.find((entry) => entry.id === id);
+      if (!item) return;
 
       if (action === 'inspect') {
-        openPdpModal(plate);
+        openPdpModal(item);
       } else if (action === 'add') {
-        addToCart(plate);
+        addToCart(item, 1);
       }
     });
   }
 
-  // PDP Modal controls
+  // PDP Modal events
   const pdpModal = document.getElementById('pdp-modal');
   const pdpClose = document.getElementById('pdp-close-btn');
+  const pdpMinus = document.getElementById('pdp-qty-minus');
+  const pdpPlus = document.getElementById('pdp-qty-plus');
+  const pdpQtyVal = document.getElementById('pdp-qty-val');
+  const pdpAddBtn = document.getElementById('pdp-add-btn');
+
   if (pdpClose) pdpClose.addEventListener('click', closePdpModal);
   if (pdpModal) {
     pdpModal.addEventListener('click', (e) => {
@@ -470,167 +468,77 @@ function bindEvents() {
     });
   }
 
-  document.querySelectorAll('[data-pdp-surface]').forEach((btn) => {
+  document.querySelectorAll('[data-pdp-spice]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const surface = btn.getAttribute('data-pdp-surface') || 'light';
-      const stage = document.getElementById('pdp-stage');
-      if (stage) stage.setAttribute('data-surface', surface);
-      document.querySelectorAll('[data-pdp-surface]').forEach((b) => {
+      state.pdpSpice = btn.getAttribute('data-pdp-spice') || 'Original';
+      document.querySelectorAll('[data-pdp-spice]').forEach((b) => {
         b.classList.toggle('is-active', b === btn);
       });
     });
   });
 
-  // Builder controls
-  const formatSelect = document.getElementById('builder-format');
-  const regionBuilderSelect = document.getElementById('builder-region');
-  const indivFields = document.getElementById('builder-individual-fields');
-  const legalFields = document.getElementById('builder-legal-fields');
-  const letter1Input = document.getElementById('builder-letter-1');
-  const digitsInput = document.getElementById('builder-digits');
-  const letters2Input = document.getElementById('builder-letters-2');
-  const legalDigitsInput = document.getElementById('builder-legal-digits');
-  const legalLettersInput = document.getElementById('builder-legal-letters');
-
-  function syncBuilderInputs() {
-    if (formatSelect) formatSelect.value = state.builder.format;
-    if (regionBuilderSelect) regionBuilderSelect.value = state.builder.region;
-    if (indivFields) indivFields.hidden = state.builder.format !== 'individual';
-    if (legalFields) legalFields.hidden = state.builder.format !== 'legal';
-    if (letter1Input) letter1Input.value = state.builder.letter1;
-    if (digitsInput) digitsInput.value = state.builder.digits;
-    if (letters2Input) letters2Input.value = state.builder.letters2;
-    if (legalDigitsInput) legalDigitsInput.value = state.builder.digits;
-    if (legalLettersInput) legalLettersInput.value = state.builder.letters3;
-    renderBuilderPreview();
-  }
-
-  if (formatSelect) {
-    formatSelect.addEventListener('change', (e) => {
-      state.builder.format = e.target.value;
-      syncBuilderInputs();
-    });
-  }
-
-  if (regionBuilderSelect) {
-    regionBuilderSelect.addEventListener('change', (e) => {
-      state.builder.region = e.target.value;
-      renderBuilderPreview();
-    });
-  }
-
-  if (letter1Input) {
-    letter1Input.addEventListener('input', (e) => {
-      const clean = sanitizeLetters(e.target.value, 1);
-      e.target.value = clean;
-      state.builder.letter1 = clean;
-      renderBuilderPreview();
-    });
-  }
-
-  if (digitsInput) {
-    digitsInput.addEventListener('input', (e) => {
-      const clean = sanitizeDigits(e.target.value, 3);
-      e.target.value = clean;
-      state.builder.digits = clean;
-      renderBuilderPreview();
-    });
-  }
-
-  if (letters2Input) {
-    letters2Input.addEventListener('input', (e) => {
-      const clean = sanitizeLetters(e.target.value, 2);
-      e.target.value = clean;
-      state.builder.letters2 = clean;
-      renderBuilderPreview();
-    });
-  }
-
-  if (legalDigitsInput) {
-    legalDigitsInput.addEventListener('input', (e) => {
-      const clean = sanitizeDigits(e.target.value, 3);
-      e.target.value = clean;
-      state.builder.digits = clean;
-      renderBuilderPreview();
-    });
-  }
-
-  if (legalLettersInput) {
-    legalLettersInput.addEventListener('input', (e) => {
-      const clean = sanitizeLetters(e.target.value, 3);
-      e.target.value = clean;
-      state.builder.letters3 = clean;
-      renderBuilderPreview();
-    });
-  }
-
-  document.querySelectorAll('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const raw = btn.getAttribute('data-preset') || '';
-      const [region, format, l1, digits, tail] = raw.split('|');
-      state.builder.region = region;
-      state.builder.format = format;
-      state.builder.digits = digits;
-      if (format === 'legal') {
-        state.builder.letters3 = tail;
-      } else {
-        state.builder.letter1 = l1;
-        state.builder.letters2 = tail;
+  if (pdpMinus && pdpQtyVal) {
+    pdpMinus.addEventListener('click', () => {
+      if (state.pdpQty > 1) {
+        state.pdpQty -= 1;
+        pdpQtyVal.textContent = String(state.pdpQty);
       }
-      syncBuilderInputs();
-    });
-  });
-
-  document.querySelectorAll('[data-surface-choice]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const choice = btn.getAttribute('data-surface-choice') || 'dark';
-      const stage = document.getElementById('builder-preview-stage');
-      if (stage) stage.setAttribute('data-surface', choice);
-      document.querySelectorAll('[data-surface-choice]').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
-    });
-  });
-
-  const builderForm = document.getElementById('builder-form');
-  if (builderForm) {
-    builderForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const digits = (state.builder.digits || '').padStart(3, '0');
-      const customPlate =
-        state.builder.format === 'legal'
-          ? {
-              id: `custom-${state.builder.region}-${digits}-${state.builder.letters3 || 'AAA'}`,
-              region: state.builder.region,
-              format: 'legal',
-              digits,
-              letters3: (state.builder.letters3 || 'AAA').padEnd(3, 'A'),
-              category: 'yuridik',
-            }
-          : {
-              id: `custom-${state.builder.region}-${state.builder.letter1 || 'A'}-${digits}-${state.builder.letters2 || 'AA'}`,
-              region: state.builder.region,
-              format: 'individual',
-              letter1: state.builder.letter1 || 'A',
-              digits,
-              letters2: (state.builder.letters2 || 'AA').padEnd(2, 'A'),
-              category: 'oltin',
-            };
-
-      customPlate.price = estimateCustomPlatePrice(customPlate);
-      customPlate.transferTime = '2-3 ish kuni';
-      customPlate.description = "Konstruktor orqali shakllantirilgan maxsus buyurtma raqami.";
-      addToCart(customPlate);
     });
   }
 
-  // Cart drawer
+  if (pdpPlus && pdpQtyVal) {
+    pdpPlus.addEventListener('click', () => {
+      state.pdpQty += 1;
+      pdpQtyVal.textContent = String(state.pdpQty);
+    });
+  }
+
+  if (pdpAddBtn) {
+    pdpAddBtn.addEventListener('click', () => {
+      if (!state.pdpItem) return;
+      addToCart(state.pdpItem, state.pdpQty, state.pdpSpice);
+      closePdpModal();
+    });
+  }
+
+  // Combo Builder
+  ['combo-main', 'combo-side', 'combo-drink', 'combo-sauce'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', renderComboSummary);
+  });
+
+  document.querySelectorAll('[data-combo-spice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.comboSpice = btn.getAttribute('data-combo-spice') || 'Original';
+      document.querySelectorAll('[data-combo-spice]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+      });
+      renderComboSummary();
+    });
+  });
+
+  const comboForm = document.getElementById('combo-form');
+  if (comboForm) {
+    comboForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { main, side, drink, sauce, discountedTotal } = renderComboSummary();
+      const customCombo = {
+        id: `combo-${main.id}-${side.id}-${drink.id}-${sauce.id}`,
+        title: `Shaxsiy Kombo: ${main.label}`,
+        price: discountedTotal,
+        image: IMAGES.combo,
+      };
+      addToCart(customCombo, 1, `${state.comboSpice} · ${side.label}, ${drink.label}, ${sauce.label}`);
+    });
+  }
+
+  // Cart Drawer
   const openCartBtn = document.getElementById('open-cart-btn');
   const closeCartBtn = document.getElementById('close-cart-btn');
   const cartBackdrop = document.getElementById('cart-drawer-backdrop');
-  const cartItemsList = document.getElementById('cart-items-list');
-  const proceedCheckoutBtn = document.getElementById('proceed-checkout-btn');
-  const backToCartBtn = document.getElementById('back-to-cart-btn');
+  const cartList = document.getElementById('cart-items-list');
+  const proceedBtn = document.getElementById('proceed-checkout-btn');
+  const backBtn = document.getElementById('back-to-cart-btn');
   const checkoutForm = document.getElementById('checkout-form');
   const orderDoneBtn = document.getElementById('order-done-btn');
 
@@ -642,24 +550,31 @@ function bindEvents() {
     });
   }
 
-  if (cartItemsList) {
-    cartItemsList.addEventListener('click', (e) => {
-      const removeBtn = e.target.closest('[data-remove-id]');
-      if (!removeBtn) return;
-      const id = removeBtn.getAttribute('data-remove-id');
-      if (id) removeFromCart(id);
+  if (cartList) {
+    cartList.addEventListener('click', (e) => {
+      const decBtn = e.target.closest('[data-cart-dec]');
+      if (decBtn) {
+        const key = decBtn.getAttribute('data-cart-dec');
+        if (key) changeCartQty(key, -1);
+        return;
+      }
+      const incBtn = e.target.closest('[data-cart-inc]');
+      if (incBtn) {
+        const key = incBtn.getAttribute('data-cart-inc');
+        if (key) changeCartQty(key, 1);
+      }
     });
   }
 
-  if (proceedCheckoutBtn) {
-    proceedCheckoutBtn.addEventListener('click', () => {
+  if (proceedBtn) {
+    proceedBtn.addEventListener('click', () => {
       if (state.cart.length === 0) return;
       showCartView('checkout');
     });
   }
 
-  if (backToCartBtn) {
-    backToCartBtn.addEventListener('click', () => {
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
       showCartView('cart');
     });
   }
@@ -669,18 +584,18 @@ function bindEvents() {
       e.preventDefault();
       const nameInput = document.getElementById('customer-name');
       const phoneInput = document.getElementById('customer-phone');
-      const regionInput = document.getElementById('customer-region');
+      const addressInput = document.getElementById('customer-address');
       const paymentInput = document.getElementById('payment-method');
       const errorEl = document.getElementById('checkout-error');
 
       const name = nameInput ? nameInput.value.trim() : '';
       const phone = phoneInput ? phoneInput.value.trim() : '';
-      const region = regionInput ? regionInput.value.trim() : '';
+      const address = addressInput ? addressInput.value.trim() : '';
       const payment = paymentInput ? paymentInput.value : '';
 
-      if (!name || phone.replace(/\D/g, '').length < 9 || !region) {
+      if (!name || phone.replace(/\D/g, '').length < 9 || !address) {
         if (errorEl) {
-          errorEl.textContent = "Iltimos, ism-familiya, to'liq telefon raqam va hududni kiriting.";
+          errorEl.textContent = "Iltimos, ismingiz, to'liq telefon raqam va manzilni kiriting.";
           errorEl.hidden = false;
         }
         return;
@@ -688,46 +603,45 @@ function bindEvents() {
 
       if (errorEl) errorEl.hidden = true;
 
-      const orderCode = `AR-${Math.floor(1000 + Math.random() * 9000)}`;
-      const total = state.cart.reduce((sum, item) => sum + item.price, 0);
-      const platesSummary = state.cart.map((item) => formatPlateTitle(item)).join(', ');
+      const orderCode = `KFC-${Math.floor(1000 + Math.random() * 9000)}`;
+      const itemsSubtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = itemsSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = itemsSubtotal + deliveryFee;
+      const itemsSummary = state.cart.map((item) => `${item.title} ×${item.qty}`).join(', ');
 
       const confirmCodeEl = document.getElementById('order-confirm-code');
       const confirmDescEl = document.getElementById('order-confirm-desc');
       const receiptEl = document.getElementById('order-receipt-summary');
 
       if (confirmCodeEl) {
-        confirmCodeEl.textContent = `Buyurtma #${orderCode} qabul qilindi`;
+        confirmCodeEl.textContent = `Buyurtma #${orderCode} tayyorlanmoqda`;
       }
       if (confirmDescEl) {
-        confirmDescEl.textContent = `Mutaxassisimiz 15 daqiqa ichida ${phone} raqamiga bog'lanib hujjatlarni tasdiqlaydi.`;
+        confirmDescEl.textContent = `Kuryer taxminan 30 daqiqada ${address} manziliga yetkazib beradi.`;
       }
       if (receiptEl) {
         receiptEl.innerHTML = `
           <div class="order-receipt-row"><span>Mijoz</span><strong>${escapeHtml(name)}</strong></div>
-          <div class="order-receipt-row"><span>Hudud</span><strong>${escapeHtml(region)}</strong></div>
-          <div class="order-receipt-row"><span>Raqamlar</span><strong>${escapeHtml(platesSummary)}</strong></div>
-          <div class="order-receipt-row"><span>To'lov usuli</span><strong>${escapeHtml(payment)}</strong></div>
-          <div class="order-receipt-row"><span>Jami summa</span><strong>${escapeHtml(formatUzs(total))}</strong></div>
+          <div class="order-receipt-row"><span>Telefon</span><strong>${escapeHtml(phone)}</strong></div>
+          <div class="order-receipt-row"><span>Buyurtma</span><strong>${escapeHtml(itemsSummary)}</strong></div>
+          <div class="order-receipt-row"><span>To'lov turi</span><strong>${escapeHtml(payment)}</strong></div>
+          <div class="order-receipt-row"><span>Jami summa</span><strong>${escapeHtml(formatUzs(grandTotal))}</strong></div>
         `;
       }
 
       state.cart = [];
       saveCart();
       updateCartUI();
-      renderCatalog();
+      renderMenu();
       checkoutForm.reset();
       showCartView('success');
     });
   }
 
   if (orderDoneBtn) {
-    orderDoneBtn.addEventListener('click', () => {
-      closeCartDrawer();
-    });
+    orderDoneBtn.addEventListener('click', closeCartDrawer);
   }
 
-  // Keyboard Escape handling
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closePdpModal();
@@ -737,9 +651,8 @@ function bindEvents() {
 }
 
 function init() {
-  renderHeroFeaturedPlate();
-  renderCatalog();
-  renderBuilderPreview();
+  renderMenu();
+  renderComboSummary();
   updateCartUI();
   bindEvents();
 }
