@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AvtoRaqam — Eksklyuziv Avto Nomerlar Do'koni</title>
+    <meta
+      name="description"
+      content="O'zbekiston hududlari bo'yicha rasmiy va chiroyli avto raqamlar katalogi, konstruktor va tezkor rasmiylashtirish platformasi."
+    />
+    <meta property="og:title" content="AvtoRaqam — Eksklyuziv Avto Nomerlar Do'koni" />
+    <meta
+      property="og:description"
+      content="O'zbekiston hududlari bo'yicha rasmiy va chiroyli avto raqamlar katalogi, konstruktor va tezkor rasmiylashtirish platformasi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body id="top">
+    <!-- Top Bar: Strict 3-Zone Contract -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">AvtoRaqam</a>
+
+        <nav class="main-nav" aria-label="Asosiy navigatsiya">
+          <a href="#katalog" class="nav-link">Katalog</a>
+          <a href="#konstruktor" class="nav-link">Konstruktor</a>
+          <a href="#jarayon" class="nav-link">Jarayon</a>
+          <a href="#aloqa" class="nav-link">Aloqa</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="open-cart-btn"
+            class="btn-primary header-cart-btn"
+            aria-label="Savatni ochish"
+          >
+            <span>Savat</span>
+            <span class="cart-count-inline" id="header-cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Toshkent va barcha viloyatlar · Rasmiy YHXBB tartibi</p>
+            <h1 class="hero-title">Avtomobilingiz uchun noyob davlat raqamlari</h1>
+            <p class="hero-subtitle">
+              Oltin, ko'zgu va yuridik seriyadagi eksklyuziv avto nomerlarni shaffof narxlarda tanlang.
+              Barcha raqamlar rasmiy auksion va notarial tartib asosida 24 soat ichida nomingizga o'tkaziladi.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#katalog" class="btn-primary">Katalogni ko'rish</a>
+              <a href="#konstruktor" class="btn-secondary">Raqam tuzish</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-image-frame">
+              <img
+                src="/src/assets/images/hero_executive_sedan_1796271469757.jpg"
+                alt="Qora premium sedan ko'rgazma zalida"
+                referrerpolicy="no-referrer"
+                class="hero-img"
+              />
+              <div class="hero-media-scrim" aria-hidden="true"></div>
+              <div class="hero-plate-showcase">
+                <div class="hero-plate-caption">Hafta taklifi · Toshkent shahri</div>
+                <div id="hero-featured-plate"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width Trust Metrics Strip -->
+        <div class="container">
+          <div class="trust-strip">
+            <div class="trust-item">
+              <span class="trust-value">140+</span>
+              <span class="trust-label">Mavjud eksklyuziv raqamlar</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">24 soat</span>
+              <span class="trust-label">YHXBB orqali rasmiylashtirish</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">14 hudud</span>
+              <span class="trust-label">O'zbekiston bo'ylab yetkazish</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">100%</span>
+              <span class="trust-label">Huquqiy va hujjat kafolati</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Catalog Section -->
+      <section id="katalog" class="catalog-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker">Saralangan kolleksiya</p>
+              <h2 class="section-title">Sotuvdagi avto raqamlar</h2>
+            </div>
+            <p class="section-meta-count" id="catalog-results-count">12 ta raqam topildi</p>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="catalog-toolbar">
+            <div class="category-tabs" role="tablist" aria-label="Raqam toifalari">
+              <button type="button" class="tab-btn is-active" data-category="all" role="tab" aria-selected="true">
+                Barchasi
+              </button>
+              <button type="button" class="tab-btn" data-category="oltin" role="tab" aria-selected="false">
+                Oltin seriya
+              </button>
+              <button type="button" class="tab-btn" data-category="kozgu" role="tab" aria-selected="false">
+                Ko'zgu
+              </button>
+              <button type="button" class="tab-btn" data-category="ketma-ket" role="tab" aria-selected="false">
+                Ketma-ket
+              </button>
+              <button type="button" class="tab-btn" data-category="yuridik" role="tab" aria-selected="false">
+                Yuridik
+              </button>
+            </div>
+
+            <div class="filter-controls-right">
+              <div class="search-field-wrap">
+                <label for="plate-search" class="sr-only">Raqam bo'yicha qidirish</label>
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="plate-search"
+                  class="text-input search-input"
+                  placeholder="Masalan: 777, 001, AAA..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="select-wrap">
+                <label for="region-filter" class="sr-only">Hudud</label>
+                <select id="region-filter" class="select-input">
+                  <option value="all">Barcha hududlar</option>
+                  <option value="01">01 — Toshkent sh.</option>
+                  <option value="10">10 — Toshkent vil.</option>
+                  <option value="30">30 — Samarqand</option>
+                  <option value="40">40 — Farg'ona</option>
+                  <option value="60">60 — Andijon</option>
+                  <option value="80">80 — Buxoro</option>
+                  <option value="90">90 — Xorazm</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="sort-filter" class="sr-only">Saralash</label>
+                <select id="sort-filter" class="select-input">
+                  <option value="featured">Tavsiya etilgan</option>
+                  <option value="price-asc">Narx: arzonidan</option>
+                  <option value="price-desc">Narx: qimmatidan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="catalog-grid" class="catalog-grid"></div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty" class="empty-state" hidden>
+            <p class="empty-title">So'rovingiz bo'yicha raqam topilmadi</p>
+            <p class="empty-desc">Boshqa raqamlar kombinatsiyasini kiriting yoki filtrlarni tozalang.</p>
+            <button type="button" id="reset-filters-btn" class="btn-secondary">Filtrlarni tozalash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Custom Plate Builder Section -->
+      <section id="konstruktor" class="builder-section">
+        <div class="container">
+          <div class="builder-layout">
+            <div class="builder-controls-col">
+              <p class="section-kicker">Shaxsiy buyurtma</p>
+              <h2 class="section-title">Raqam konstruktori</h2>
+              <p class="section-desc">
+                O'zingiz istagan hudud kodi, harf va raqamlar kombinatsiyasini kiriting. Tizim taxminiy
+                bozor qiymatini hisoblaydi va avtomobil bamperidagi ko'rinishini darhol namoyish etadi.
+              </p>
+
+              <form id="builder-form" class="builder-form" novalidate>
+                <div class="builder-row-two">
+                  <div class="form-group">
+                    <label for="builder-format" class="form-label">Shaxs turi</label>
+                    <select id="builder-format" class="select-input full-width">
+                      <option value="individual">Jismoniy shaxs (01 A 777 AA)</option>
+                      <option value="legal">Yuridik shaxs (01 777 AAA)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="builder-region" class="form-label">Hudud kodi</label>
+                    <select id="builder-region" class="select-input full-width">
+                      <option value="01">01 — Toshkent shahri</option>
+                      <option value="10">10 — Toshkent viloyati</option>
+                      <option value="20">20 — Sirdaryo</option>
+                      <option value="25">25 — Jizzax</option>
+                      <option value="30">30 — Samarqand</option>
+                      <option value="40">40 — Farg'ona</option>
+                      <option value="50">50 — Namangan</option>
+                      <option value="60">60 — Andijon</option>
+                      <option value="70">70 — Qashqadaryo</option>
+                      <option value="75">75 — Surxondaryo</option>
+                      <option value="80">80 — Buxoro</option>
+                      <option value="85">85 — Navoiy</option>
+                      <option value="90">90 — Xorazm</option>
+                      <option value="95">95 — Qoraqalpog'iston</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="builder-inputs-grid" id="builder-individual-fields">
+                  <div class="form-group">
+                    <label for="builder-letter-1" class="form-label">1-harf</label>
+                    <input
+                      type="text"
+                      id="builder-letter-1"
+                      class="text-input mono-input"
+                      maxlength="1"
+                      value="Z"
+                      aria-label="Birinchi harf"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-digits" class="form-label">3 ta raqam</label>
+                    <input
+                      type="text"
+                      id="builder-digits"
+                      class="text-input mono-input"
+                      maxlength="3"
+                      value="777"
+                      inputmode="numeric"
+                      aria-label="Uchta raqam"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-letters-2" class="form-label">2 ta harf</label>
+                    <input
+                      type="text"
+                      id="builder-letters-2"
+                      class="text-input mono-input"
+                      maxlength="2"
+                      value="ZZ"
+                      aria-label="Oxirgi ikkita harf"
+                    />
+                  </div>
+                </div>
+
+                <div class="builder-inputs-grid builder-legal-grid" id="builder-legal-fields" hidden>
+                  <div class="form-group">
+                    <label for="builder-legal-digits" class="form-label">3 ta raqam</label>
+                    <input
+                      type="text"
+                      id="builder-legal-digits"
+                      class="text-input mono-input"
+                      maxlength="3"
+                      value="777"
+                      inputmode="numeric"
+                      aria-label="Yuridik uchta raqam"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-legal-letters" class="form-label">3 ta harf</label>
+                    <input
+                      type="text"
+                      id="builder-legal-letters"
+                      class="text-input mono-input"
+                      maxlength="3"
+                      value="AAA"
+                      aria-label="Yuridik uchta harf"
+                    />
+                  </div>
+                </div>
+
+                <div class="builder-presets">
+                  <span class="presets-label">Tezkor tanlov:</span>
+                  <button type="button" class="preset-btn" data-preset="01|individual|A|777|AA">01 A 777 AA</button>
+                  <button type="button" class="preset-btn" data-preset="01|individual|O|001|OO">01 O 001 OO</button>
+                  <button type="button" class="preset-btn" data-preset="01|legal||777|UZB">01 777 UZB</button>
+                  <button type="button" class="preset-btn" data-preset="30|individual|S|555|SS">30 S 555 SS</button>
+                </div>
+
+                <div class="builder-summary-bar">
+                  <div>
+                    <div class="builder-estimate-label">Taxminiy rasmiylashtirish qiymati</div>
+                    <div class="builder-estimate-price" id="builder-price">92 000 000 so'm</div>
+                  </div>
+                  <button type="submit" class="btn-primary">Savatga qo'shish</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="builder-preview-col">
+              <div class="preview-stage" id="builder-preview-stage" data-surface="dark">
+                <div class="preview-stage-top">
+                  <span class="preview-stage-meta" id="builder-preview-meta">Toshkent shahri · Jismoniy shaxs</span>
+                  <div class="surface-switcher" role="group" aria-label="Kuzov rangi">
+                    <button type="button" class="surface-btn is-active" data-surface-choice="dark">Qora kuzov</button>
+                    <button type="button" class="surface-btn" data-surface-choice="light">Oq kuzov</button>
+                  </div>
+                </div>
+
+                <div class="bumper-simulation">
+                  <div class="bumper-grille-lines" aria-hidden="true"></div>
+                  <div id="builder-live-plate"></div>
+                </div>
+
+                <div class="preview-stage-footer">
+                  <span>Davlat standarti O'z DSt 640</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Lazer himoya belgilari bilan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Process & Atelier Section -->
+      <section id="jarayon" class="process-section">
+        <div class="container process-grid">
+          <div class="process-media">
+            <img
+              src="/src/assets/images/showroom_plate_atelier_1796271469233.jpg"
+              alt="AvtoRaqam rasmiylashtirish ofisi va mijozlar bilan ishlash zali"
+              referrerpolicy="no-referrer"
+              class="process-img"
+            />
+          </div>
+
+          <div class="process-content">
+            <p class="section-kicker">Shaffof tartib</p>
+            <h2 class="section-title">Qonuniy rasmiylashtirish jarayoni</h2>
+            <p class="section-desc">
+              Har bir bitim O'zbekiston Respublikasi Ichki ishlar vazirligi Yo'l harakati xavfsizligi
+              xizmati (YHXBB) talablari asosida hamda rasmiy shartnoma bilan amalga oshiriladi.
+            </p>
+
+            <ol class="process-steps">
+              <li class="process-step">
+                <span class="step-index">01.</span>
+                <div class="step-body">
+                  <h3 class="step-title">Raqamni tanlash va bron qilish</h3>
+                  <p class="step-text">
+                    Katalogdan tayyor raqamni tanlang yoki konstruktor orqali buyurtma qoldiring. Tanlangan
+                    raqam siz uchun 24 soatga band qilinadi.
+                  </p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-index">02.</span>
+                <div class="step-body">
+                  <h3 class="step-title">Hujjatlarni tekshirish va shartnoma</h3>
+                  <p class="step-text">
+                    Mutaxassislarimiz pasport va texpasport ma'lumotlari asosida auksion sertifikati
+                    hamda oldi-sotdi shartnomasini tayyorlaydi.
+                  </p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-index">03.</span>
+                <div class="step-body">
+                  <h3 class="step-title">YHXBB bo'limida nomingizga o'tkazish</h3>
+                  <p class="step-text">
+                    Navbatsiz hamrohlik xizmati bilan yangi texpasport va metall davlat raqami
+                    qo'lingizga topshiriladi.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="aloqa" class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-wordmark">AvtoRaqam</a>
+          <p class="footer-desc">
+            O'zbekiston bo'ylab eksklyuziv avto raqamlarni xavfsiz tanlash va rasmiylashtirish platformasi.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <div class="footer-col-title">Bo'limlar</div>
+          <a href="#katalog" class="footer-link">Katalog</a>
+          <a href="#konstruktor" class="footer-link">Raqam konstruktori</a>
+          <a href="#jarayon" class="footer-link">Rasmiylashtirish tartibi</a>
+        </div>
+
+        <div class="footer-contact-col">
+          <div class="footer-col-title">Ofis va aloqa</div>
+          <p class="footer-contact-line">Toshkent sh., Amir Temur shoh ko'chasi, 108</p>
+          <p class="footer-contact-line">Ish vaqti: Dushanba — Shanba, 09:00 – 19:00</p>
+          <a href="tel:+998712004500" class="footer-phone">+998 71 200 45 00</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 AvtoRaqam. Barcha huquqlar himoyalangan.</span>
+        <span>O'z DSt 640 standarti asosida</span>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal (PDP) -->
+    <div id="pdp-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pdp-title">
+      <div class="modal-dialog pdp-dialog">
+        <button type="button" class="modal-close-btn" id="pdp-close-btn" aria-label="Yopish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="pdp-grid">
+          <div class="pdp-stage" id="pdp-stage" data-surface="light">
+            <div class="pdp-stage-controls">
+              <button type="button" class="surface-btn is-active" data-pdp-surface="light">Yorug' fon</button>
+              <button type="button" class="surface-btn" data-pdp-surface="dark">Qora kuzov</button>
+            </div>
+            <div id="pdp-plate-render" class="pdp-plate-wrap"></div>
+          </div>
+
+          <div class="pdp-info">
+            <p class="pdp-kicker" id="pdp-kicker"></p>
+            <h2 class="pdp-title" id="pdp-title"></h2>
+            <p class="pdp-price" id="pdp-price"></p>
+            <p class="pdp-description" id="pdp-description"></p>
+
+            <dl class="pdp-specs" id="pdp-specs"></dl>
+
+            <div class="pdp-actions">
+              <button type="button" id="pdp-add-btn" class="btn-primary full-width">Savatga qo'shish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Cart & Checkout Drawer -->
+    <div id="cart-drawer-backdrop" class="drawer-backdrop" hidden>
+      <aside
+        id="cart-drawer"
+        class="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-drawer-title"
+      >
+        <div class="drawer-header">
+          <h2 id="cart-drawer-title" class="drawer-title">Tanlangan raqamlar</h2>
+          <button type="button" id="close-cart-btn" class="modal-close-btn" aria-label="Savatni yopish">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-body" id="cart-drawer-body">
+          <div id="cart-items-view">
+            <div id="cart-items-list" class="cart-items-list"></div>
+
+            <div id="cart-empty-state" class="cart-empty" hidden>
+              <p class="cart-empty-title">Savat hozircha bo'sh</p>
+              <p class="cart-empty-text">Katalogdan yoqqan avto raqamni tanlang yoki konstruktorda yarating.</p>
+            </div>
+          </div>
+
+          <form id="checkout-form" class="checkout-form" hidden novalidate>
+            <button type="button" id="back-to-cart-btn" class="text-back-btn">← Savatga qaytish</button>
+            <h3 class="checkout-heading">Buyurtmani rasmiylashtirish</h3>
+
+            <div class="form-group">
+              <label for="customer-name" class="form-label">Ism va familiya</label>
+              <input type="text" id="customer-name" class="text-input" placeholder="Masalan: Jasur Karimov" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone" class="form-label">Telefon raqami</label>
+              <input type="tel" id="customer-phone" class="text-input mono-input" placeholder="+998 90 123 45 67" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-region" class="form-label">Rasmiylashtirish hududi</label>
+              <input type="text" id="customer-region" class="text-input" placeholder="Toshkent shahri, Yunusobod tumani" required />
+            </div>
+
+            <div class="form-group">
+              <label for="payment-method" class="form-label">To'lov usuli</label>
+              <select id="payment-method" class="select-input full-width">
+                <option value="Ofisda naqd yoki karta">Ofisda naqd yoki karta orqali</option>
+                <option value="Click / Payme">Click / Payme orqali oldindan band qilish</option>
+                <option value="Bank o'tkazmasi">Bank o'tkazmasi (yuridik shaxslar uchun)</option>
+              </select>
+            </div>
+
+            <p class="form-error" id="checkout-error" hidden></p>
+
+            <button type="submit" class="btn-primary full-width">Buyurtmani tasdiqlash</button>
+          </form>
+
+          <div id="order-success-view" class="order-success" hidden>
+            <div class="order-success-icon" aria-hidden="true">✓</div>
+            <h3 class="order-success-title" id="order-confirm-code">Buyurtma qabul qilindi</h3>
+            <p class="order-success-desc" id="order-confirm-desc"></p>
+            <div class="order-receipt" id="order-receipt-summary"></div>
+            <button type="button" id="order-done-btn" class="btn-primary full-width">Katalogga qaytish</button>
+          </div>
+        </div>
+
+        <div class="drawer-footer" id="cart-drawer-footer">
+          <div class="cart-subtotal-row">
+            <span class="cart-subtotal-label">Jami summa</span>
+            <span class="cart-subtotal-value" id="cart-subtotal">0 so'm</span>
+          </div>
+          <p class="cart-note">Narx ichiga rasmiylashtirish maslahati va hujjat tayyorlash kiradi.</p>
+          <button type="button" id="proceed-checkout-btn" class="btn-primary full-width">
+            Rasmiylashtirishga o'tish
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Subtle Live Feedback Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

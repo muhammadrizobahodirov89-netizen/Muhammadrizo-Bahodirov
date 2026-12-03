@@ -1,0 +1,6 @@
+{
+  "name": "AvtoRaqam — Eksklyuziv Avto Nomerlar Do'koni",
+  "description": "O'zbekiston hududlari bo'yicha rasmiy va chiroyli avto raqamlar katalogi, konstruktor va tezkor rasmiylashtirish platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
